@@ -1,4 +1,13 @@
 #include "api.h"
+#include "stdio-text-protocol.h"
+#include "led-task.h"
+
+
+#include "pico/stdlib.h"
+#include <stdio.h>
+#include <string.h>
+#include <errno.h>
+
 
 
 // обработчик команды: получает имя и аргументы
@@ -74,15 +83,61 @@ void cmd_main_time_reset(const command_t *command)
 }
 
 
-const struct api_command_t commands[] = {
+
+static void cmd_led_period(const command_t *command)
+{
+    uint32_t period_ms;
+
+    if (command->argc != 1 || !parse_u32(command->argv[0], &period_ms))
+    {
+        printf("error: usage led_period <period_ms>\n");
+        return;
+    }
+
+    // годится ли такой период, решает задача светодиода
+    if (!led_task_set_period_ms(period_ms))
+    {
+        printf("error: period_ms must be greater than 0\n");
+        return;
+    }
+
+    // ответ: состояние и период светодиода
+    print_led_state();
+}
+
+//	переводят светодиод в состояние «горит», «выключен», «мигает» соответственно
+static void cmd_led_enable(const command_t *command)
+{
+    led_task_set_state(LED_STATE_ON);
+    // ответ: состояние и период светодиода
+    print_led_state();
+}
+static void cmd_led_disable(const command_t *command)
+{
+    led_task_set_state(LED_STATE_OFF);
+    // ответ: состояние и период светодиода
+    print_led_state();
+}
+static void cmd_led_blink(const command_t *command)
+{
+    led_task_set_state(LED_STATE_BLINK);
+    // ответ: состояние и период светодиода
+    print_led_state();
+}
+
+
+const api_command_t commands[] = {
     { "info", "device passport", cmd_info },
     { "uptime", "uptime", cmd_uptime},
     { "calc_pi",  "calc_pi",cmd_calc_pi },
     { "main_time_reset", "main_time_reset", cmd_main_time_reset},
     { "main_time_exec", "main_time_exec",cmd_main_time_exec },
-
+    { "led_enable", "led_enable",cmd_led_enable},//7
+    { "lled_disable", "led_disable",cmd_led_disable,//7
+    { "led_blink", "led_blink",cmd_led_blink},//7
+    { "led_period", "led_period",cmd_led_period},//7
+    
 };
-
 
 
 
@@ -101,14 +156,14 @@ void api_handle_help (void)
 
 void api_handle(const command_t *command)
 {// 1 Команду с пометкой truncated она не выполняет и отвечает error: command longer than 63 characters or 4 arguments.
-    if (command.truncated)
+    if (command->truncated)
     {
         printf ("error: command longer than 63 characters or 4 arguments");
         return; //// return - выполнить и выкинуть из всего цикла api_handle.
     }
 
      // 2 Команду help она выполняет сама. Печатает строку о себе, а за ней имена и справку всех команд таблицы.
-    if (strcmp(command.name, "help") == 0)
+    if (strcmp(command->name, "help") == 0)
     {
          api_handle_help();
          return;
@@ -117,7 +172,7 @@ void api_handle(const command_t *command)
 // 3  -1 Если имя есть в таблице, вызывает его обработчик.
     for (uint i = 0; i < command_count; i++)
     {
-        if (strcmp(command.name, commands[i].name) == 0)
+        if (strcmp(command->name, commands[i].name) == 0)
         {
             if (commands[i].callback != NULL) //важно! Что бы не было: ядро передаст управление в начало Boot ROM (адрес )
             {
@@ -129,7 +184,7 @@ void api_handle(const command_t *command)
     }
 //3 -2  Если имени в таблице нет, отвечает error: unknown command '<имя>', try help.
 // return - выкидывали из всего цикла api_handle.  Если не выкинуло, то дошли сюда
-   printf ("error: unknown command '%s', try help\n", command.name);
+   printf ("error: unknown command '%s', try help\n", command->name);
     
 }
 
@@ -138,7 +193,8 @@ void api_handle(const command_t *command)
 //Разбор числового аргумента = т2.3.8
 // Число без знака из десятичной записи. false — в записи не только цифры
 // или число не помещается в uint32_t.
-static bool parse_u32(const char *text, uint32_t *value)
+
+static bool aaa_parse_u32(const char *text, uint32_t *value)
 {
     // strtoul приняла бы и знак: из "-1" получилось бы 4294967295
     if (!isdigit((unsigned char)text[0]))
@@ -159,11 +215,12 @@ static bool parse_u32(const char *text, uint32_t *value)
     *value = (uint32_t)number;
     return true;
 }
+
 static void cmd_led_period(const command_t *command)
 {
     uint32_t period_ms;
 
-    if (command->argc != 1 || !parse_u32(command->argv[0], &period_ms))
+    if (command->argc != 1 || !aaa_parse_u32(command->argv[0], &period_ms))
     {
         printf("error: usage led_period <period_ms>\n");
         return;

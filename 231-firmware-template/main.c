@@ -6,11 +6,10 @@
 #include <string.h>
 
 //свои модули
-#include "led.h"
 #include "log.h"
 #include "device.h"
-#include "command.h"
 #include "profiling.h"
+#include "stdio-text-protocol.h"
 
 
 

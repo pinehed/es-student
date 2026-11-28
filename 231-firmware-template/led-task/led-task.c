@@ -25,6 +25,11 @@ bool led_task_set_period_ms(uint32_t period_ms)
     return true;
 }
 
+uint32_t led_task_get_period_ms(void)
+{
+    return (half_period_us* 2 / 1000) ;
+}
+
 
 //Проверка периода  - НАДО? СЮДА ЛИ?
 bool period_elapsed(uint64_t *last_us, uint64_t period_us)
@@ -50,9 +55,16 @@ bool period_elapsed(uint64_t *last_us, uint64_t period_us)
 void led_task_init(void)
 {
     // 1 настраиваем вывод светодиода, период 1000 мс, состояние «мигает»
+    gpio_init(PICO_DEFAULT_LED_PIN); //Инициализируем. Но не обязательно всё иниц. из того,что есть на плате
+    gpio_set_dir(PICO_DEFAULT_LED_PIN, GPIO_OUT);//25 пин работает на выход  (аут): подает ток - светодиол мигает
+    led_task_set_period_ms(1000);
+    led_state = LED_STATE_BLINK;
 }
+    
 
-void led_task_set_state(led_state_t state)
+
+
+void led_task_set_state(led_state_t state) 
 {
     //2-1 запоминаем состояние и выполняем действие при входе:
     // 2 -2 «выключен» — гасим, «горит» — зажигаем, «мигает» — первое переключение сразу
@@ -73,8 +85,6 @@ void led_task_set_state(led_state_t state)
     }
 }
 
-
-
 void led_task_handle(void)
 {
     switch (led_state)
@@ -92,4 +102,26 @@ void led_task_handle(void)
         break;
 
     }
+}
+
+void print_led_state(void)
+{    
+    const char *state_on = "on";    
+    const char *state_off = "off";    
+    const char *state_blink = "blink";
+    const char *state_curr;    
+
+    switch (led_state)
+    {
+    case LED_STATE_OFF:
+        state_curr = state_off;
+        break;
+    case LED_STATE_ON:
+      state_curr = state_on;
+        break;
+    case LED_STATE_BLINK:
+      state_curr = state_blink;
+        break;
+    }
+    printf("led: %s, period %lu ms\n", state_curr, led_task_get_period_ms());
 }
