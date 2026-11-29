@@ -19,7 +19,7 @@ const uint DEBOUNCE_MS = 20*1000; //константа задержки
 
 uint32_t get_press_count = 0;
 
-void botton_task_init(void)
+void button_task_init(void)
 {
     gpio_init(BUTTON_PIN);
     gpio_set_dir(BUTTON_PIN, GPIO_IN);//`GPIO_IN`:микроконтроллер будет напряжение считывать, а не выдавать.
