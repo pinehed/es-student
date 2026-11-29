@@ -69,40 +69,6 @@ void cmd_uptime(const command_t *command)
 }
 
 
-//число пи методом Лейбница
-// прикидка: за член ряда 4 операции с double, 175 + 110 + 190 + 110 = 585 тактов;
-// 1 000 000 членов по 585 тактов при 125 МГц — около 4,7 с
-const uint CALC_PI_TERMS = 1000000;
-double calc_pi(uint terms)
-{
-    // сумма ряда и знак очередного члена, оба double
-    double sum = 0.0;
-    double sign = 1.0;
-
-    // для k от 0 до terms: прибавить к сумме sign / (2k + 1) и сменить знак
-        for (int k = 0; k < terms; k++) {
-        // Прибавить очередной член ряда: ±1 / (2k + 1)
-        sum += sign / (2.0 * k + 1.0);
-        sign = -sign;
-    }
-
-    // вернуть сумму, умноженную на 4
-    // Сумма ряда равна π/4
-    return 4.0 * sum;
-}
-
-volatile double pi_result;//обращения через volatile компилятор не выбрасывает и не переставляет друг относительно друга. Без этого слова компилятор вправе перенести расчёт за второе чтение часов. Результат от этого не изменится, но замер измерит пустое место.
-
-void cmd_calc_pi(const command_t *command)
-{
-    uint64_t start_us = time_us_64();
-    pi_result = calc_pi(CALC_PI_TERMS);
-    uint64_t spent_us = time_us_64() - start_us;
-
-    printf("pi: %.8f\n", pi_result);
-    printf("time: %llu ms\n", spent_us / 1000);
-}
-
 void cmd_main_time_exec(const command_t *command)
 { //печатает среднее и максимум 
    printf("iteration avg %.2f us, max %u us\n", profiling_avg_us(), (unsigned)profiling_max_us());
@@ -113,7 +79,6 @@ void cmd_main_time_reset(const command_t *command)
    profiling_reset_max();
    printf("max reset\n");
 }
-
 
 
 static void cmd_led_period(const command_t *command)
@@ -165,10 +130,31 @@ static void cmd_button (const command_t *command)
         button_task_get_press_count());
 }
 
+
+//число пи методом Лейбница
+// прикидка: за член ряда 4 операции с double, 175 + 110 + 190 + 110 = 585 тактов;
+// 1 000 000 членов по 585 тактов при 125 МГц — около 4,7 с
+const uint CALC_PI_TERMS = 1000000;
+volatile double pi_result;//обращения через volatile компилятор не выбрасывает и не переставляет друг относительно друга. Без этого слова компилятор вправе перенести расчёт за второе чтение часов. Результат от этого не изменится, но замер измерит пустое место.
+
+static void cmd_pi_start(const command_t *command)
+{
+    uint32_t terms;
+    printf("pi: %s,  %d terms \n",
+        pi_task_get_result(),
+        terms);
+}
+
+
+static void cmd_pi(const command_t *command)
+{
+
+
+}
+
 const api_command_t commands[] = {
     { "info", "device passport", cmd_info },
     { "uptime", "uptime", cmd_uptime},
-    { "calc_pi",  "calc_pi",cmd_calc_pi },
     { "main_time_reset", "main_time_reset", cmd_main_time_reset},
     { "main_time_exec", "main_time_exec",cmd_main_time_exec },
     { "led_enable", "led_enable",cmd_led_enable},
@@ -176,6 +162,8 @@ const api_command_t commands[] = {
     { "led_blink", "led_blink",cmd_led_blink},
     { "led_period", "led_period",cmd_led_period},
     { "button", "button",cmd_button},
+    { "pi_start",  "pi_start",cmd_pi_start},
+    { "pi_start",  "pi",cmd_pi},
     
 };
 

@@ -96,7 +96,7 @@ void led_task_handle(void)
         // Светодиод установлен при входе в состояние, делать нечего
         break;
     case LED_STATE_BLINK:
-        if (period_elapsed(&last_toggle_us, 500000)) {
+        if (period_elapsed(&last_toggle_us, half_period_us)) {
             gpio_put(PICO_DEFAULT_LED_PIN, !gpio_get(PICO_DEFAULT_LED_PIN));
         }
         break;

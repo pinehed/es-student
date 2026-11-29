@@ -1,7 +1,9 @@
-#include "button-task.h"
 
 // добавляем заголовочный файл функций работы с GPIO
 #include "hardware/gpio.h"
+
+#include "button-task.h"
+
 
 
 typedef enum {
@@ -11,7 +13,7 @@ typedef enum {
     BUTTON_STATE_OFF_TO_ON,
 } button_state_t; //перечисляемый тип. Даёт имена набору целых значений
 
-static led_state_t button_state;
+static button_state_t button_state;
 static uint64_t last_us;
 
 const uint BUTTON_PIN = 15;  // объявляем константу вывода светодиода
@@ -37,34 +39,34 @@ void button_task_handle(void)
     switch (button_state)
     {
     // переходы по таблице; при переходе в «нажата»
-    case BOTTON_STATE_OFF:
+    case BUTTON_STATE_OFF:
         if (state) //это (state == true)
         {
             last_us = start_us;
-            button_state = BOTTON__STATE_OFF_TO_ON;
+            button_state = BUTTON_STATE_OFF_TO_ON;
         }
         break;
-    case BOTTON__STATE_ON:
+    case BUTTON_STATE_ON:
         if (!state) //это (state == false)
            {
             last_us = start_us;
-            button_state = BOTTON__STATE_ON_TO_OFF;
+            button_state = BUTTON_STATE_ON_TO_OFF;
            }
         break;
-    case BOTTON__STATE_ON_TO_OFF:
-        if (!state && (now_us - last_us >= DEBOUNCE_MS))
-             { button_state = BOTTON_STATE_OFF;}
+    case BUTTON_STATE_ON_TO_OFF:
+        if (!state && (start_us- last_us >= DEBOUNCE_MS))
+             { button_state = BUTTON_STATE_OFF;}
         if (state)
-            {button_state = BOTTON__STATE_ON;}
+            {button_state = BUTTON_STATE_ON;}
         break;
-    case BOTTON__STATE_OFF_TO_ON:
-        if (state && (now_us - last_us >= DEBOUNCE_MS))
-            {button_state = BOTTON_STATE_ON;
+    case BUTTON_STATE_OFF_TO_ON:
+        if (state && (start_us - last_us >= DEBOUNCE_MS))
+            {button_state = BUTTON_STATE_ON;
                  // увеличиваем счётчик и вызываем led_task_next_state()
             get_press_count++;
             led_task_next_state();}
         if (!state)
-            {button_state = BOTTON__STATE_OFF;}
+            {button_state = BUTTON_STATE_OFF;}
         break;
     
        
@@ -76,7 +78,7 @@ void button_task_handle(void)
 
 bool button_task_is_pressed(void)
 {
-    return (button_state == BOTTON__STATE_ON);
+    return (button_state == BUTTON_STATE_ON);
 }
 uint32_t button_task_get_press_count(void)
 {
