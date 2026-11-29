@@ -158,6 +158,11 @@ static void cmd_led_blink(const command_t *command)
     print_led_state();
 }
 
+static void cmd_button (const command_t *command)
+{
+    button_task_is_pressed();
+    button_task_get_press_count();
+}
 
 const api_command_t commands[] = {
     { "info", "device passport", cmd_info },
@@ -165,10 +170,11 @@ const api_command_t commands[] = {
     { "calc_pi",  "calc_pi",cmd_calc_pi },
     { "main_time_reset", "main_time_reset", cmd_main_time_reset},
     { "main_time_exec", "main_time_exec",cmd_main_time_exec },
-    { "led_enable", "led_enable",cmd_led_enable},//7
-    { "led_disable", "led_disable",cmd_led_disable},//7
-    { "led_blink", "led_blink",cmd_led_blink},//7
-    { "led_period", "led_period",cmd_led_period},//7
+    { "led_enable", "led_enable",cmd_led_enable},
+    { "led_disable", "led_disable",cmd_led_disable},
+    { "led_blink", "led_blink",cmd_led_blink},
+    { "led_period", "led_period",cmd_led_period},
+    { "button", "button",cmd_button},
     
 };
 

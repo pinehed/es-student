@@ -17,11 +17,14 @@ static uint64_t last_us;
 const uint BUTTON_PIN = 15;  // объявляем константу вывода светодиода
 const uint DEBOUNCE_MS = 20*1000; //константа задержки
 
+uint32_t get_press_count = 0;
 
-gpio_init(BUTTON_PIN);
-gpio_set_dir(BUTTON_PIN, GPIO_IN);//`GPIO_IN`:микроконтроллер будет напряжение считывать, а не выдавать.
-gpio_pull_up(BUTTON_PIN); // `gpio_pull_up()` включает подтягивающий резистор, из-за которого отпущенная кнопка читается как `true`.
-
+void botton_task_init(void)
+{
+    gpio_init(BUTTON_PIN);
+    gpio_set_dir(BUTTON_PIN, GPIO_IN);//`GPIO_IN`:микроконтроллер будет напряжение считывать, а не выдавать.
+    gpio_pull_up(BUTTON_PIN); // `gpio_pull_up()` включает подтягивающий резистор, из-за которого отпущенная кнопка читается как `true`.
+}
 
 void button_task_handle(void)
 {
@@ -38,35 +41,44 @@ void button_task_handle(void)
         if (state) //это (state == true)
         {
             last_us = start_us;
-            button_state = BOTTON__STATE_ON_TO_OFF;
+            button_state = BOTTON__STATE_OFF_TO_ON;
         }
         break;
     case BOTTON__STATE_ON:
         if (!state) //это (state == false)
            {
             last_us = start_us;
-            button_state = BOTTON__STATE_ON;
+            button_state = BOTTON__STATE_ON_TO_OFF;
            }
         break;
     case BOTTON__STATE_ON_TO_OFF:
-        if (state && (now_us - last_us >= DEBOUNCE_MS))
+        if (!state && (now_us - last_us >= DEBOUNCE_MS))
              { button_state = BOTTON_STATE_OFF;}
         if (state)
             {button_state = BOTTON__STATE_ON;}
         break;
     case BOTTON__STATE_OFF_TO_ON:
         if (state && (now_us - last_us >= DEBOUNCE_MS))
-             { button_state = BOTTON_STATE_ON;}
-        if (state)
+            {button_state = BOTTON_STATE_ON;
+                 // увеличиваем счётчик и вызываем led_task_next_state()
+            get_press_count++;
+            led_task_next_state();}
+        if (!state)
             {button_state = BOTTON__STATE_OFF;}
         break;
-        }
+    
+       
+    }
+    
 }
 
 
-if (now_us >= last_us + DEBOUNCE_MS) {
-    last_us = now_us;
+
+bool button_task_is_pressed(void)
+{
+    return (button_state == BOTTON__STATE_ON);
 }
-if (now_us - last_us >= DEBOUNCE_MS) {
-    last_us = now_us;
+uint32_t button_task_get_press_count(void)
+{
+    return get_press_count;
 }
