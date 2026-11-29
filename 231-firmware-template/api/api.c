@@ -159,9 +159,10 @@ static void cmd_led_blink(const command_t *command)
 }
 
 static void cmd_button (const command_t *command)
-{
-    button_task_is_pressed();
-    button_task_get_press_count();
+{   
+    printf("button: %s, presses %d\n",
+        (button_task_is_pressed() ?  "pressed" : "released"),
+        button_task_get_press_count());
 }
 
 const api_command_t commands[] = {

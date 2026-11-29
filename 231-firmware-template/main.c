@@ -12,7 +12,7 @@
 #include "stdio-text-protocol.h"
 
 
-button_task_init()
+button_task_init();
 int main()
 {
      // запоминаем начальное показание часов для профилирования
@@ -26,7 +26,7 @@ int main()
         profiling_iteration();
 
         led_task_handle();
-        button_task_handle()
+        button_task_handle();
 
         // принятая строка становится командой, команда — действием прибора
         const command_t *command = stdio_text_protocol_handle();
