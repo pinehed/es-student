@@ -13,24 +13,11 @@ bool over = false; //флаг переполнено строка
 
 command_t current_stdio_text_protocol_handle; //команда, на которую ссылается указатель
 
-char name[LINE_SIZE];
-
-char argv[STDIO_TEXT_PROTOCOL_MAX_ARGS][LINE_SIZE];
 
 
-void stdio_text_protocol_init(void)  //можно сделать пустую функцию. Прсто {}
-{   /* 
-    line_length = 0;
-    memset(&name[0], 0, LINE_SIZE*sizeof(char)); //заполняет символами  или числами
-   current_stdio_text_protocol_handle.name = &name[0];
-   current_stdio_text_protocol_handle.argc = 0;
-    int i;
-    for (i =0; i<STDIO_TEXT_PROTOCOL_MAX_ARGS;i++)
-    {
-        memset(&argv[i][0], 0, LINE_SIZE*sizeof(char));
-        current_stdio_text_protocol_handle.argv[i]=&argv[i][0];
-    }
-    current_stdio_text_protocol_handle.truncated = false;*/
+void stdio_text_protocol_init(void)
+{   
+    stdio_init_all();
 }
 
 

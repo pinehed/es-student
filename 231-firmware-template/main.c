@@ -12,11 +12,9 @@
 #include "stdio-text-protocol.h"
 
 
-
+button_task_init()
 int main()
 {
-    // инициализируем стандартный ввод-вывод и светодиод
-    led_init();
      // запоминаем начальное показание часов для профилирования
      profiling_init();
 
@@ -28,6 +26,7 @@ int main()
         profiling_iteration();
 
         led_task_handle();
+        button_task_handle()
 
         // принятая строка становится командой, команда — действием прибора
         const command_t *command = stdio_text_protocol_handle();
@@ -35,8 +34,5 @@ int main()
         {
             api_handle(command);
         }
-
-        // принимаем команды
-        read_line();
     }
 }
