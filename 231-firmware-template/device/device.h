@@ -19,12 +19,19 @@
 void device_info(void);
 
 
-struct info_t
-{
-    
-    uint32_t version;
-    char name[13];
-    uint8_t revision;
-};
+//extern struct info_t device_card; 
 
-extern struct info_t device_card; 
+typedef struct
+{   char name[20]; 
+    char version[10];
+    char project[30];
+    char repo[50];
+    char board [30];
+    char serial[35];
+    uint32_t manufacturer;
+    uint32_t part;
+    uint32_t revision;
+    char pico_sdk[20];
+} device_info_t;
+
+void device_get_info(device_info_t *info);

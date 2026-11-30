@@ -7,9 +7,8 @@
 #include "api.h"
 #include "stdio-text-protocol.h"
 #include "led-task.h"
-#include "led-task.h"
 #include "pi-task.h"
-
+#include "device.h"
 
 //Разбор числового аргумента = т2.3.8
 // Число без знака из десятичной записи. false — в записи не только цифры
@@ -49,9 +48,20 @@ typedef struct
 
 
 void cmd_info(const command_t *command)
-{
-    // печатаем паспорт устройства
-    device_info();
+{       
+    device_info_t info;
+    device_get_info(&info);
+
+    // печатаем пять строк паспорта
+    printf("name: %s\n", info.name);
+    printf("version: %s\n",info.version);
+    printf("project: %s\n", info.project);
+    printf("repo: %s\n", info.repo);
+    printf("board: %s\n", info.board);
+    printf("serial: %s\n", info.serial);
+    printf("chip: manufacturer 0x%03x, part 0x%04x, revision %u\n", info.manufacturer, info.part, info.revision);
+    printf("pico-sdk: %s\n", info.pico_sdk);
+
 }
 
 
@@ -190,6 +200,7 @@ static void cmd_pi(const command_t *command)
 static void cmd_profiling(const command_t *command)
 {  
 }
+
 //сброс секундомеров
 static void cmd_profiling_reset(const command_t *command)
 {  
