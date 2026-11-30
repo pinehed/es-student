@@ -179,13 +179,24 @@ static void cmd_pi(const command_t *command)
         printf("pi: running\n");
         break;
     case PI_STATE_READY:
-        printf("pi: %f in ms\n",
+        printf("pi: %.21f in ms\n", //для большей точности не  %f 
         pi);
         break;
-    }
-    ;
-
+    };
 }
+
+
+// выводит все заведённые секундомеры,
+static void cmd_profiling(const command_t *command)
+{  
+}
+//сброс секундомеров
+static void cmd_profiling_reset(const command_t *command)
+{  
+}
+
+
+
 
 const api_command_t commands[] = {
     { "info", "device passport", cmd_info },
@@ -198,7 +209,9 @@ const api_command_t commands[] = {
     { "led_period", "led_period",cmd_led_period},
     { "button", "button",cmd_button},
     { "pi_start",  "pi_start",cmd_pi_start},
-    { "pi_start",  "pi",cmd_pi},
+    { "pi",  "pi",cmd_pi},
+    { "profiling",  "profiling",cmd_profiling},
+    { "profiling_reset",  "profiling_reset",cmd_profiling_reset},
     
 };
 

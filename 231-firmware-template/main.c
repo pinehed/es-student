@@ -14,7 +14,7 @@
 
 
 int main()
-{
+{     
      // запоминаем начальное показание часов для профилирования
      profiling_init();
 
@@ -22,6 +22,9 @@ int main()
     led_task_init();
     button_task_init();
     
+
+    LOG_INF("%s %s\n", DEVICE_NAME, FIRMWARE_VERSION); //При запуске имя и версию прошивки выводит 
+   
     while (1)
     {   // учитываем прошлую итерацию
         profiling_iteration();
