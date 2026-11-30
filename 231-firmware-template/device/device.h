@@ -16,11 +16,6 @@
 #endif
 
 
-void device_info(void);
-
-
-//extern struct info_t device_card; 
-
 typedef struct
 {   char name[20]; 
     char version[10];
