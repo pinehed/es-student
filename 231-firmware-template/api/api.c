@@ -7,6 +7,7 @@
 #include "api.h"
 #include "stdio-text-protocol.h"
 #include "led-task.h"
+#include "led-task.h"
 
 
 //Разбор числового аргумента = т2.3.8
@@ -140,6 +141,26 @@ volatile double pi_result;//обращения через volatile компил�
 static void cmd_pi_start(const command_t *command)
 {
     uint32_t terms;
+
+    if ()
+    {
+        printf("error: usage pi_start  %d terms \n");
+        return;
+    }
+
+    // годится ли такой период, решает задача светодиода
+    if (terms == 0)
+    {
+        printf("error: terms must be greater than 0\n");
+        return;
+    }
+
+    if (pi_state(PI_STATE_RUNNING))
+    {
+        printf("pi is busy\n");
+        return;
+    }
+    pi_start()
     printf("pi: %s,  %d terms \n",
         pi_task_get_result(),
         terms);
@@ -148,7 +169,7 @@ static void cmd_pi_start(const command_t *command)
 
 static void cmd_pi(const command_t *command)
 {
-
+    pi_task_get_result();
 
 }
 
