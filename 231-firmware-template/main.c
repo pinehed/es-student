@@ -28,7 +28,7 @@ int main()
 
         led_task_handle();
         button_task_handle();
-        pi_task_handle()
+        pi_task_handle();
 
         // принятая строка становится командой, команда — действием прибора
         const command_t *command = stdio_text_protocol_handle();

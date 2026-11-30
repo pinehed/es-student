@@ -8,6 +8,7 @@
 #include "stdio-text-protocol.h"
 #include "led-task.h"
 #include "led-task.h"
+#include "pi-task.h"
 
 
 //Разбор числового аргумента = т2.3.8
@@ -142,9 +143,9 @@ static void cmd_pi_start(const command_t *command)
 {
     uint32_t terms;
 
-    if ()
+    if (command->argc != 1 || !aaa_parse_u32(command->argv[0], &terms))
     {
-        printf("error: usage pi_start  %d terms \n");
+        printf("error: usage pi_start [<terms>] \n");
         return;
     }
 
@@ -155,21 +156,34 @@ static void cmd_pi_start(const command_t *command)
         return;
     }
 
-    if (pi_state(PI_STATE_RUNNING))
+    if (pi_task_get_result(NULL) == PI_STATE_RUNNING)
     {
         printf("pi is busy\n");
         return;
     }
-    pi_start()
-    printf("pi: %s,  %d terms \n",
-        pi_task_get_result(),
+
+    pi_task_start(terms);
+    printf("pi: started,  %d terms \n",
         terms);
 }
 
 
 static void cmd_pi(const command_t *command)
-{
-    pi_task_get_result();
+{   double pi;
+    switch (pi_task_get_result(&pi))
+    {
+    case PI_STATE_NOT_STARTED:
+        printf("pi: not started\n");
+        break;
+    case PI_STATE_RUNNING:
+        printf("pi: running\n");
+        break;
+    case PI_STATE_READY:
+        printf("pi: %f in ms\n",
+        pi);
+        break;
+    }
+    ;
 
 }
 

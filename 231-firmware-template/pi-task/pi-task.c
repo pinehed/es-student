@@ -1,10 +1,14 @@
 #include "pi-task.h"
 
+#include "pico/stdlib.h"
+
 #define PI_TERMS_PER_CALL 100
 
 // Состояние расчёта: должно пережить возврат из обработчика
-bool pi_running = false;
-bool pi_ready = false;
+//bool pi_running = false;
+//bool pi_ready = false;
+pi_state_t pi_state = PI_STATE_NOT_STARTED;
+
 static uint32_t pi_k;
 static uint32_t pi_n;
 static double pi_sum;
@@ -17,52 +21,49 @@ void pi_task_start(int n)
     pi_k = 0;
     pi_sum = 0.0;
     pi_sign = 1.0;
-    pi_ready = false;
-    pi_running = true;
+    //pi_ready = false;
+    //pi_running = true;
+    pi_state = PI_STATE_RUNNING;
+    
 }
 
 void pi_task_handle(void)
 {
-    if (!pi_running) {
-        return;
-    }
+    switch (pi_state)
+    {
+    case PI_STATE_NOT_STARTED:
+        break;
+    case PI_STATE_RUNNING:
+        {  
+            int end = pi_k + PI_TERMS_PER_CALL;
+            if (end > pi_n) {
+                end = pi_n;}
+            for (; pi_k < end; pi_k++) {
+                pi_sum += pi_sign / (2.0 * pi_k + 1.0);
+                pi_sign = -pi_sign;}
 
-    // Очередная порция членов ряда, но не дальше последнего
-    int end = pi_k + PI_TERMS_PER_CALL;
-    if (end > pi_n) {
-        end = pi_n;
-    }
-    for (; pi_k < end; pi_k++) {
-        pi_sum += pi_sign / (2.0 * pi_k + 1.0);
-        pi_sign = -pi_sign;
-    }
-
-    if (pi_k == pi_n) {
-        pi_result = 4.0 * pi_sum;
-        pi_running = false;
-        pi_ready = true;
+            if (pi_k == pi_n) {
+                pi_result = 4.0 * pi_sum;
+                pi_state = PI_STATE_READY;}
+        }
+        break;
+    case PI_STATE_READY:
+        break;
     }
 }
 
 // Готов ли результат: если да, записать его по указателю
-bool pi_task_get_result(double *result)
-{
-    if (!pi_ready) {
-        return false;
+pi_state_t pi_task_get_result(double *result)
+{ 
+    if (pi_state != PI_STATE_READY) {
+        return pi_state;
     }
-    *result = pi_result;
-    return true;
+    if(result != NULL)   //указатель, которому можно присвоить значение для cmd_pi_start
+    {
+        *result = pi_result;
+    }
+    return pi_state;
 }
 
 
 
-
-
-double pi;
-
-// Ответить значением или сообщить, что расчёт ещё идёт
-if (pi_task_get_result(&pi)) {
-    printf("pi = %f\n", pi);
-} else {
-    printf("busy\n");
-}
