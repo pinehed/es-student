@@ -10,7 +10,6 @@ target_include_directories(logging PUBLIC
 )
 
 target_link_libraries(logging PRIVATE
-    pico_stdlib
     pico_unique_id
 )
 

@@ -5,11 +5,12 @@
 #include <errno.h>
 
 #include "api.h"
-#include "stdio-text-protocol.h"
 #include "led-task.h"
 #include "pi-task.h"
-#include "device.h"
-#include "profiling.h" 
+#include "device/device.h"
+#include "profiling/profiling.h" 
+#include "stdio-text-protocol/stdio-text-protocol.h"
+#include "systime/systime.h"
 #include "firmware.h"
 
 //Разбор числового аргумента = т2.3.8
@@ -68,15 +69,6 @@ void cmd_info(const command_t *command)
 
 
 //Массив - таблица команд
-
-extern uint64_t time_us_64();
-//Функция, печатает показание счёта в миллисекундах. 
-//time_us_64() - Монотонное время прибора ведёт таймер. Он прибавляет единицу раз в микросекунду, начиная с момента сброса. 
-static void uptime(void)
-{
-    printf("uptime: %llu ms\n", time_us_64() / 1000);
-}
-
 
 static void cmd_led_period(const command_t *command)
 {
