@@ -198,12 +198,24 @@ static void cmd_pi(const command_t *command)
 
 // выводит все заведённые секундомеры,
 static void cmd_profiling(const command_t *command)
-{  
+{  for(uint32_t id = 0; id < PROFILING_N; id++)
+    { 
+        profiling_result_t result;
+        if  (profiling_get(id, &result))
+        {
+            printf("%10s count %10d mean %.2f us  max %d us\n",
+                result.name,
+                result.nn,
+                result.sr,
+                result.max);
+        }
+    }
 }
 
 //сброс секундомеров
 static void cmd_profiling_reset(const command_t *command)
 {  
+    profiling_reset();
 }
 
 
