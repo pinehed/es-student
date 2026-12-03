@@ -1,5 +1,4 @@
 // device.h
-#include <stdint.h> //ради uint8_t и uint32_
 
 #pragma once
 
