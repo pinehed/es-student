@@ -6,9 +6,4 @@ add_library(logging STATIC
 )
 
 
-target_link_libraries(logging PRIVATE
-    pico_unique_id
-)
-
-
 target_compile_definitions()
