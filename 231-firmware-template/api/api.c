@@ -10,6 +10,7 @@
 #include "pi-task.h"
 #include "device.h"
 #include "profiling.h" 
+#include "firmware.h"
 
 //Разбор числового аргумента = т2.3.8
 // Число без знака из десятичной записи. false — в записи не только цифры

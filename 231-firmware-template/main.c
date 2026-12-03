@@ -11,6 +11,7 @@
 #include "profiling/profiling.h"
 #include "stdio-text-protocol/stdio-text-protocol.h"
 #include "pi-task.h"
+#include "firmware.h"
 
 
 

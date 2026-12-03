@@ -1,7 +1,7 @@
 // device.c
 
 #include "device.h"
-#include "log.h" 
+#include "logging/log.h" 
 #include <stdio.h>
 #include "pico/unique_id.h"
 #include "hardware/regs/addressmap.h"
