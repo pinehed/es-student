@@ -15,7 +15,7 @@ void profiling_reset_max(void);
 typedef struct {   //Результат profiling_result_t хранит имя, число замеров, среднее и максимум в микросекундах.
     char name[10];
     uint32_t nn;
-    uint32_t sr;
+    float sr;
     uint32_t max;
 
     uint32_t previous_us; 
@@ -36,12 +36,3 @@ bool profiling_get(uint32_t id, profiling_result_t *result);
 void profiling_reset(void);
 
 
-
-
-typedef enum {
-    STOPWATCH_LOOP = 0,
-    STOPWATCH_COMMAND,
-    STOPWATCH_LED,
-    STOPWATCH_BUTTON,
-    STOPWATCH_PI
-} profiling_n_t; //перечисляемый тип. Даёт имена набору целых значений
