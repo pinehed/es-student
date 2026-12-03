@@ -1,7 +1,6 @@
 // защита от повторного включения
 #pragma once
 
-#include <stdio.h>
 
 void log_prefix(const char *level, const char *function, int line);
 

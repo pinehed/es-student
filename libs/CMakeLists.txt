@@ -2,10 +2,13 @@ cmake_minimum_required(VERSION 3.15)
 
 
 add_subdirectory(
+    stdio-text-protocol
+    systime
+    profiling
     device
     logging
-    profiling
-    stdio-text-protocol
+
+
 )
 
 target_link_libraries(stdio-text-protocol PRIVATE
