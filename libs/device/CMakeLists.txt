@@ -15,9 +15,4 @@ target_link_libraries(device PRIVATE
 )
 
 
-# Добавить к сборке проекта описание из device/CMakeLists.txt
-add_subdirectory(device)
-
-target_link_libraries(${PROJECT_NAME} pico_stdlib device)
-
 target_compile_definitions()

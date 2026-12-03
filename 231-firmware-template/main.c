@@ -7,7 +7,7 @@
 
 //свои модули
 #include "logging/log.h"
- #include "device/device.h"
+#include "device/device.h"
 #include "profiling/profiling.h"
 #include "stdio-text-protocol/stdio-text-protocol.h"
 #include "pi-task.h"
