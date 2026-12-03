@@ -2,6 +2,7 @@
 #pragma once
 
 
+
 void log_prefix(const char *level, const char *function, int line);
 
 // три уровня и порог LOG_LEVEL
