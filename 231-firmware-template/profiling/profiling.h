@@ -15,7 +15,7 @@ typedef struct {   //Результат profiling_result_t хранит имя, 
     bool on_or_off;
 } profiling_result_t; 
 
-#define PROFILING_N = 5;
+#define PROFILING_N 5
 
 void profiling_stopwatch_init(uint32_t id, const char *name);
 

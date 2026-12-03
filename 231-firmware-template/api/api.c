@@ -9,6 +9,7 @@
 #include "led-task.h"
 #include "pi-task.h"
 #include "device.h"
+#include "profiling.h" 
 
 //Разбор числового аргумента = т2.3.8
 // Число без знака из десятичной записи. false — в записи не только цифры
@@ -73,23 +74,6 @@ extern uint64_t time_us_64();
 static void uptime(void)
 {
     printf("uptime: %llu ms\n", time_us_64() / 1000);
-}
-void cmd_uptime(const command_t *command)
-{
-    // 2_1_5 чтение по адресу
-   uptime(); 
-}
-
-
-void cmd_main_time_exec(const command_t *command)
-{ //печатает среднее и максимум 
-   printf("iteration avg %.2f us, max %u us\n", profiling_avg_us(), (unsigned)profiling_max_us());
-}
-
-void cmd_main_time_reset(const command_t *command)
-{ 
-   profiling_reset_max();
-   printf("max reset\n");
 }
 
 
@@ -223,9 +207,6 @@ static void cmd_profiling_reset(const command_t *command)
 
 const api_command_t commands[] = {
     { "info", "device passport", cmd_info },
-    { "uptime", "uptime", cmd_uptime},
-    { "main_time_reset", "main_time_reset", cmd_main_time_reset},
-    { "main_time_exec", "main_time_exec",cmd_main_time_exec },
     { "led_enable", "led_enable",cmd_led_enable},
     { "led_disable", "led_disable",cmd_led_disable},
     { "led_blink", "led_blink",cmd_led_blink},
