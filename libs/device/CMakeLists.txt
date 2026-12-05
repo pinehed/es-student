@@ -16,6 +16,8 @@ target_include_directories(device PUBLIC
 target_link_libraries(device PRIVATE
     pico_stdlib
     pico_unique_id
+
+    logging
 )
 
 

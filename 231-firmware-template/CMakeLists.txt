@@ -24,6 +24,7 @@ add_executable(${PROJECT_NAME}
 
 
 )
+
 target_include_directories(${PROJECT_NAME} PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/api
     ${CMAKE_CURRENT_SOURCE_DIR}/led-task
@@ -35,6 +36,13 @@ target_include_directories(${PROJECT_NAME} PRIVATE
 target_link_libraries(${PROJECT_NAME}
     pico_stdlib
     pico_unique_id 
+
+    logging
+    systime
+    device
+    profiling
+    stdio-text-protocol 
+    
 )
 
 # выключатель профилирования: 0 — вызовов секундомеров в образе нет

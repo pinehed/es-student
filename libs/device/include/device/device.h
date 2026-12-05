@@ -3,6 +3,9 @@
 #pragma once
 
 
+#include <stdbool.h>
+#include <stdint.h>
+
 // запасное значение DEVICE_BOARD на случай сборки без определения компилятора
 #ifndef DEVICE_BOARD
 #define DEVICE_BOARD "unknown"

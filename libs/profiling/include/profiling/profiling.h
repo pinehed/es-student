@@ -1,5 +1,6 @@
 #pragma once
-
+#include <stdbool.h>
+#include <stdint.h>
 
 typedef struct {   //Результат profiling_result_t хранит имя, число замеров, среднее и максимум в микросекундах.
     char name[10];

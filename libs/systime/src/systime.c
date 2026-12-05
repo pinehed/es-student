@@ -1,6 +1,6 @@
 // device.c
 
-#include "systeme.h"
+#include "systime/systime.h"
 
 //Проверка периода  - НАДО? СЮДА ЛИ?
 bool period_elapsed(uint64_t *last_us, uint64_t period_us)

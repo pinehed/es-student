@@ -1,6 +1,6 @@
 // device.c
 
-#include "device.h"
+#include "device/device.h"
 #include "logging/log.h" 
 #include <stdio.h>
 #include "pico/unique_id.h"
