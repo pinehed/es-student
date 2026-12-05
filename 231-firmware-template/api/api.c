@@ -196,6 +196,11 @@ static void cmd_profiling_reset(const command_t *command)
 }
 
 
+void cmd_uptime(void)
+{
+    // 2_1_5 чтение по адресу
+   systime_uptime(); 
+}
 
 
 const api_command_t commands[] = {
@@ -209,6 +214,7 @@ const api_command_t commands[] = {
     { "pi",  "pi",cmd_pi},
     { "profiling",  "profiling",cmd_profiling},
     { "profiling_reset",  "profiling_reset",cmd_profiling_reset},
+    { "uptime",  "uptime",cmd_uptime},
     
 };
 
