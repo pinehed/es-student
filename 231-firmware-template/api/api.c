@@ -199,7 +199,7 @@ static void cmd_profiling_reset(const command_t *command)
 void cmd_uptime(void)
 {
     // 2_1_5 чтение по адресу
-   systime_uptime(); 
+    uptime(); 
 }
 
 
