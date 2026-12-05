@@ -15,4 +15,3 @@ target_link_libraries(systime PRIVATE
 )
 
 
-target_compile_definitions()

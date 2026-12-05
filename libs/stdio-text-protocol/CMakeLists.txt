@@ -14,5 +14,3 @@ target_link_libraries(stdio-text-protocol PRIVATE
     pico_unique_id
 )
 
-
-target_compile_definitions()

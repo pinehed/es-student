@@ -15,4 +15,3 @@ target_link_libraries(profiling PRIVATE
 )
 
 
-target_compile_definitions()

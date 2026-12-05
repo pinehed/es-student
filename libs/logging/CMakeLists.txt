@@ -6,4 +6,3 @@ add_library(logging STATIC
 )
 
 
-target_compile_definitions()

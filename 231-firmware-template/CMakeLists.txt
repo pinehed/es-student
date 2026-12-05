@@ -14,11 +14,6 @@ add_compile_options(-Wall)
 
 add_subdirectory(../libs ${CMAKE_BINARY_DIR}/libs)
 
-# выключатель профилирования: 0 — вызовов секундомеров в образе нет
-target_compile_definitions(profiling PUBLIC
-    PROFILING_ENABLED=1
-)
-
 
 add_executable(${PROJECT_NAME}
     ${CMAKE_CURRENT_SOURCE_DIR}/main.c
@@ -29,7 +24,6 @@ add_executable(${PROJECT_NAME}
 
 
 )
-
 target_include_directories(${PROJECT_NAME} PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/api
     ${CMAKE_CURRENT_SOURCE_DIR}/led-task
@@ -42,6 +36,12 @@ target_link_libraries(${PROJECT_NAME}
     pico_stdlib
     pico_unique_id 
 )
+
+# выключатель профилирования: 0 — вызовов секундомеров в образе нет
+target_compile_definitions(profiling PUBLIC
+    PROFILING_ENABLED=1
+)
+
 
 target_compile_definitions(${PROJECT_NAME} PRIVATE
     DEVICE_BOARD="${PICO_BOARD}"

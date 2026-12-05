@@ -24,6 +24,7 @@ void profiling_stopwatch_init(uint32_t id, const char *name)
 
 }
 
+#if PROFILING_ENABLED
 void profiling_start(uint32_t id)
 {
     stopwatch[id].previous_us = time_us_32();
@@ -43,6 +44,7 @@ void profiling_stop(uint32_t id)
     stopwatch[id].sr = ((float)stopwatch[id].avg_sum)/stopwatch[id].nn;
 
 }
+#endif
 
 // false — секундомер с таким номером не заведён
 bool profiling_get(uint32_t id, profiling_result_t *result)

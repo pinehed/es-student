@@ -1,6 +1,10 @@
 cmake_minimum_required(VERSION 3.15)
 
 
+set(PICO_BOARD pico)
+set(PICO_PLATFORM rp2040)
+
+
 add_library(device STATIC
     src/device.c
 )
@@ -15,4 +19,6 @@ target_link_libraries(device PRIVATE
 )
 
 
-target_compile_definitions()
+target_compile_definitions(device PRIVATE
+    FIRMWARE_BOARD="${PICO_BOARD}"
+)

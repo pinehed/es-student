@@ -13,4 +13,3 @@ target_link_libraries(stdio-text-protocol PRIVATE
 )
 
 
-target_compile_definitions()

@@ -175,7 +175,9 @@ static void cmd_pi(const command_t *command)
 
 // выводит все заведённые секундомеры,
 static void cmd_profiling(const command_t *command)
-{  for(uint32_t id = 0; id < PROFILING_N; id++)
+{
+    #if PROFILING_ENABLED
+    for(uint32_t id = 0; id < PROFILING_N; id++)
     { 
         profiling_result_t result;
         if  (profiling_get(id, &result))
@@ -187,6 +189,9 @@ static void cmd_profiling(const command_t *command)
                 result.max);
         }
     }
+    #else
+        printf ("profiling is disabled in this build\n");
+    #endif
 }
 
 //сброс секундомеров
