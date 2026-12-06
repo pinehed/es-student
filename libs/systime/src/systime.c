@@ -12,7 +12,7 @@ uint64_t systime_us(void)
 
 uint64_t systime_ms(void)
 {
-    return time_us_64() / 1000;
+    return systime_us() / 1000;
 }
 
 //Проверка периода  - НАДО? СЮДА ЛИ?

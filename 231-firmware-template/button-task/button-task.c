@@ -3,8 +3,7 @@
 #include "hardware/gpio.h"
 
 #include "button-task.h"
-
-
+#include "systime/systime.h"
 
 typedef enum {
     BUTTON_STATE_OFF,
@@ -33,8 +32,8 @@ void button_task_handle(void)
     // читаем уровень: нажатая кнопка замыкает вывод на землю и даёт ноль
     bool state = gpio_get(BUTTON_PIN);
     // читаем часы
-    uint64_t start_us = time_us_64();
-    uint64_t spent_us = time_us_64() - start_us;
+    uint64_t start_us = systime_us();
+    uint64_t spent_us = systime_us() - start_us;
 
     switch (button_state)
     {
