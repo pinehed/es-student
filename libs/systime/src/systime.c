@@ -34,10 +34,3 @@ bool systime_period_elapsed(uint64_t *last_us, uint64_t period_us)
 
     return true;
 }
-
-
-//Функция, печатает показание счёта в миллисекундах. 
-void uptime(void)
-{
-    printf("uptime: %llu ms\n", systime_ms());
-}

@@ -201,6 +201,12 @@ static void cmd_profiling_reset(const command_t *command)
 }
 
 
+//Функция, печатает показание счёта в миллисекундах. 
+void uptime(void)
+{
+    printf("uptime: %llu ms\n", systime_ms());
+}
+
 void cmd_uptime(void)
 {
     // 2_1_5 чтение по адресу
