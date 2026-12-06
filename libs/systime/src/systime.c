@@ -3,7 +3,7 @@
 #include "systime/systime.h"
 
 //Проверка периода  - НАДО? СЮДА ЛИ?
-bool period_elapsed(uint64_t *last_us, uint64_t period_us)
+bool systime_period_elapsed(uint64_t *last_us, uint64_t period_us)
 {
     uint64_t now_us = time_us_64();
 
@@ -24,7 +24,7 @@ bool period_elapsed(uint64_t *last_us, uint64_t period_us)
 
 
 //Функция, печатает показание счёта в миллисекундах. 
-static void uptime(void)
+void uptime(void)
 {
     printf("uptime: %llu ms\n", time_us_64() / 1000);
 }
