@@ -8,6 +8,8 @@
 #include "hardware/regs/sysinfo.h"
 #include "pico/version.h"
 #include <stddef.h> //offsetof
+#include "../../../231-firmware-template/firmware.h"
+
 
 
 void device_get_info(device_info_t *info)
@@ -16,9 +18,9 @@ void device_get_info(device_info_t *info)
     pico_get_unique_board_id_string(info-> serial, sizeof(info-> serial));
 
     strncpy(info->version, FIRMWARE_VERSION, sizeof(info->version) - 1);//копирует: (куда, что, сколько)
-    strncpy(info-> project, DEVICE_PROJECT, sizeof(info-> project) - 1);//копирует: (куда, что, сколько)
-    strncpy(info-> repo, DEVICE_REPO, sizeof(info-> repo) - 1);
-    strncpy(info-> board , DEVICE_BOARD, sizeof(info-> board ) - 1);
+    strncpy(info-> project, FIRMWARE_PROJECT, sizeof(info-> project) - 1);//копирует: (куда, что, сколько)
+    strncpy(info-> repo, FIRMWARE_REPO, sizeof(info-> repo) - 1);
+    strncpy(info-> board , FIRMWARE_BOARD, sizeof(info-> board ) - 1);
     strncpy(info->pico_sdk,PICO_SDK_VERSION_STRING, sizeof(info->pico_sdk) - 1);
 
     // читаем регистр CHIP_ID по адресу и разбираем три поля

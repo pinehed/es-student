@@ -37,7 +37,7 @@ int main()
     button_task_init();
     
 
-    LOG_INF("%s %s\n", DEVICE_NAME, FIRMWARE_VERSION); //При запуске имя и версию прошивки выводит 
+    LOG_INF("%s %s\n", FIRMWARE_NAME, FIRMWARE_VERSION); //При запуске имя и версию прошивки выводит 
    
     while (1)
     {   
