@@ -70,7 +70,6 @@ void led_task_handle(void)
             platform_led_set(!platform_led_get());
         }
         break;
-
     }
 }
 

@@ -1,11 +1,12 @@
-#include "api/api.h" 
-#include "api/api-commands.h"
+
+#include "api.h" 
+#include "api-commands.h"
 
 #include "led-task/led-task.h"
 #include "pi-task/pi-task.h"
 #include "device/device.h"
 #include "profiling/profiling.h" 
-#include "stdio-text-protocol/stdio-text-protocol.h"
+#include "stdio-text-protocol.h"
 #include "systime/systime.h"
 #include "firmware.h"
 

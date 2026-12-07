@@ -26,6 +26,13 @@ void platform_led_set(bool on)
     gpio_put(LED_PIN, on);
 }
 
+bool platform_led_get(void)
+{
+    return gpio_get(LED_PIN);
+}
+
+
+
 // 2.нажата ли кнопка сейчас, без подавления дребезга
 bool platform_button_read(void)
 {
