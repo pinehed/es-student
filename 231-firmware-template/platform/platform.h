@@ -9,3 +9,6 @@ void platform_led_set(bool on);
 
 // нажата ли кнопка сейчас, без подавления дребезга
 bool platform_button_read(void);
+
+//+
+bool platform_led_get(void);

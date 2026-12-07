@@ -1,4 +1,4 @@
-#include "platform/platform.h"
+#include "platform.h"
 // добавляем заголовочный файл функций работы с GPIO
 #include "hardware/gpio.h"
 
@@ -23,8 +23,7 @@ void platform_init(void)
 
 void platform_led_set(bool on)
 {
-    led_state = on;
-    gpio_put(LED_PIN, led_state);
+    gpio_put(LED_PIN, on);
 }
 
 // 2.нажата ли кнопка сейчас, без подавления дребезга

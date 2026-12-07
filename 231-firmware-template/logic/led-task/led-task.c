@@ -28,16 +28,12 @@ uint32_t led_task_get_period_ms(void)
 }
 
 
-
-
 void led_task_init(void)
 {
     led_task_set_period_ms(1000);
     led_state = LED_STATE_BLINK;
 }
     
-
-
 void led_task_set_state(led_state_t state) 
 {
     //2-1 запоминаем состояние и выполняем действие при входе:
@@ -47,10 +43,10 @@ void led_task_set_state(led_state_t state)
     // Действие при входе: выполняется один раз, в момент перехода
     switch (led_state) {
     case LED_STATE_OFF:
-        gpio_put(PICO_DEFAULT_LED_PIN, false);
+        platform_led_set(false);
         break;
     case LED_STATE_ON:
-        gpio_put(PICO_DEFAULT_LED_PIN, true);
+        platform_led_set(true);
         break;
     case LED_STATE_BLINK:
         // Первое переключение — на ближайшей итерации
@@ -71,7 +67,7 @@ void led_task_handle(void)
         break;
     case LED_STATE_BLINK:
         if (systime_period_elapsed(&last_toggle_us, half_period_us)) {
-            gpio_put(PICO_DEFAULT_LED_PIN, !gpio_get(PICO_DEFAULT_LED_PIN));
+            platform_led_set(!platform_led_get());
         }
         break;
 

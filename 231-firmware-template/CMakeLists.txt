@@ -33,11 +33,11 @@ target_link_libraries(platform PRIVATE
 # логика прибора: задачи и команды, без SDK
 add_library(logic STATIC
     # исходники api, led-task, button-task и pi-task
-    api/api.c
-    api/api-callbacks.c
-    led-task/led-task.c
-    button-task/button-task.c
-    pi-task/pi-task.c
+    logic/api/api.c
+    logic/api/api-callbacks.c
+    logic/led-task/led-task.c
+    logic/button-task/button-task.c
+    logic/pi-task/pi-task.c
 )
 # путь к заголовкам — папка logic
 # stdio_text_protocol — PUBLIC, остальные библиотеки — PRIVATE
