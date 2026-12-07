@@ -1,11 +1,6 @@
-
-#include "pico/stdlib.h"
-#include <stdio.h>
-#include <string.h>
-#include <errno.h>
-
-#include "api/api-commands.h"
 #include "api/api.h" 
+#include "api/api-commands.h"
+
 #include "led-task/led-task.h"
 #include "pi-task/pi-task.h"
 #include "device/device.h"
@@ -13,6 +8,10 @@
 #include "stdio-text-protocol/stdio-text-protocol.h"
 #include "systime/systime.h"
 #include "firmware.h"
+
+#include <stdio.h>
+#include <string.h>
+#include <errno.h>
 
 //Разбор числового аргумента = т2.3.8
 // Число без знака из десятичной записи. false — в записи не только цифры
@@ -36,11 +35,6 @@ static bool aaa_parse_u32(const char *text, uint32_t *value)
     *value = (uint32_t)number;
     return true;
 }
-
-
-
-
-
 
 
 //функция для help в api_handle

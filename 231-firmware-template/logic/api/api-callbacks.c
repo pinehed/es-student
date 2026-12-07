@@ -1,5 +1,6 @@
-#include "api/api-commands.h"
 #include "api/api.h" //?
+#include "api/api-commands.h"
+
 
 
 // обработчик команды: получает имя и аргументы
@@ -14,7 +15,7 @@ typedef struct
 } api_command_t;
 
 
-void cmd_info(const command_t *command)
+static void cmd_info(const command_t *command)
 {       
     device_info_t info;
     device_get_info(&info);

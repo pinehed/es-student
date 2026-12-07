@@ -1,8 +1,5 @@
-
-// добавляем заголовочный файл функций работы с GPIO
-#include "hardware/gpio.h"
-
 #include "button-task/button-task.h"
+
 #include "platform/platform.h"
 #include "systime/systime.h"
 

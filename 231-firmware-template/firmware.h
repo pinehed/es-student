@@ -1,3 +1,4 @@
+#pragma once
 // константы: имя устройства, версия прошивки, проект, ссылка на репозиторий
 #define FIRMWARE_NAME "es-led-module"
 #define FIRMWARE_VERSION "1.1.0"
