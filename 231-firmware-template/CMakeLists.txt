@@ -24,8 +24,7 @@ add_library(platform STATIC
 target_include_directories(platform  PUBLIC
     include
 ) 
-
-target_link_libraries(systime PRIVATE
+target_link_libraries(platform PRIVATE
     pico_stdlib
 )
 
@@ -46,10 +45,18 @@ target_include_directories(logic  PUBLIC
     include
 )
 
-target_link_libraries(systime PRIVATE
-    pico_stdlib
-)
+target_link_libraries(logic 
+    PUBLIC
+         stdio_text_protocol
+    PRIVATE
+        platform
+        pico_unique_id 
 
+        logging
+        systime
+        device
+        profiling
+)
 
 
 add_executable(${PROJECT_NAME}
