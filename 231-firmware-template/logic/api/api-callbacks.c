@@ -172,7 +172,7 @@ static void uptime(void)
     printf("uptime: %llu ms\n", systime_ms());
 }
 
-void cmd_uptime(void)
+static void cmd_uptime(void)
 {
     // 2_1_5 чтение по адресу
     uptime(); 

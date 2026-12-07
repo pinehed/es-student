@@ -50,8 +50,7 @@ target_link_libraries(logic
          stdio_text_protocol
     PRIVATE
         platform
-        pico_unique_id 
-
+        
         logging
         systime
         device
