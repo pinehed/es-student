@@ -13,25 +13,15 @@ typedef enum {
 static button_state_t button_state;
 static uint64_t last_us;
 
-
-//const uint BUTTON_PIN = 15;  // объявляем константу вывода светодиода
 const uint DEBOUNCE_MS = 20*1000; //константа задержки
 
 uint32_t get_press_count = 0;
 
-/*
-void button_task_init(void)
-{
-    gpio_init(BUTTON_PIN);
-    gpio_set_dir(BUTTON_PIN, GPIO_IN);//`GPIO_IN`:микроконтроллер будет напряжение считывать, а не выдавать.
-    gpio_pull_up(BUTTON_PIN); // `gpio_pull_up()` включает подтягивающий резистор, из-за которого отпущенная кнопка читается как `true`.
-}
-    */
 
 void button_task_handle(void)
 {
     // читаем уровень: нажатая кнопка замыкает вывод на землю и даёт ноль
-    bool state = gpio_get(BUTTON_PIN);
+    bool state = platform_button_read();
 
     // читаем часы
     uint64_t start_us = systime_us();

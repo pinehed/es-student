@@ -2,18 +2,13 @@
 #include "platform/platform.h"
 #include "systime/systime.h"
 
-#include "pico/stdlib.h"
 
 // Состояние задачи: внутреннее связывание, только для этого файла
 static led_state_t led_state;
 static uint64_t half_period_us;
 static uint64_t last_toggle_us;
 
-// Вспомогательная функция: из других файлов её не вызвать
-static void led_set(bool on)
-{
-    gpio_put(PICO_DEFAULT_LED_PIN, on);
-}
+
 
 bool led_task_set_period_ms(uint32_t period_ms)
 {
@@ -37,14 +32,10 @@ uint32_t led_task_get_period_ms(void)
 
 void led_task_init(void)
 {
-    // 1 настраиваем вывод светодиода, период 1000 мс, состояние «мигает»
-    gpio_init(PICO_DEFAULT_LED_PIN); //Инициализируем. Но не обязательно всё иниц. из того,что есть на плате
-    gpio_set_dir(PICO_DEFAULT_LED_PIN, GPIO_OUT);//25 пин работает на выход  (аут): подает ток - светодиол мигает
     led_task_set_period_ms(1000);
     led_state = LED_STATE_BLINK;
 }
     
-
 
 
 void led_task_set_state(led_state_t state) 
