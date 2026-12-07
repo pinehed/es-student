@@ -1,16 +1,17 @@
 
-// добавляем заголовочный файл функций ввода-вывода
-#include "pico/stdlib.h"
+
 
 #include <stdio.h>
 #include <string.h>
 
 //свои модули
+#include "led-task/led-task.h"
+#include "button-task/button-task.h"
+#include "pi-task/pi-task.h"
 #include "logging/log.h"
 #include "device/device.h"
 #include "profiling/profiling.h"
 #include "stdio-text-protocol/stdio-text-protocol.h"
-#include "pi-task.h"
 #include "firmware.h"
 
 
@@ -23,8 +24,12 @@ typedef enum {
     STOPWATCH_PI
 } profiling_n_t; //перечисляемый тип. Даёт имена набору целых значений
 
+
 int main()
-{     
+{
+    platform_init();
+
+    // 1 журнал: имя и версия прошивки; секундомеры
      // запоминаем начальное показание часов для профилирования
     profiling_stopwatch_init(STOPWATCH_LOOP,"loop");
     profiling_stopwatch_init(STOPWATCH_COMMAND,"command");
@@ -32,16 +37,16 @@ int main()
     profiling_stopwatch_init(STOPWATCH_BUTTON,"button");
     profiling_stopwatch_init(STOPWATCH_PI,"pi");
 
-    stdio_text_protocol_init();
-    led_task_init();
-    button_task_init();
-    
-
     LOG_INF("%s %s\n", FIRMWARE_NAME, FIRMWARE_VERSION); //При запуске имя и версию прошивки выводит 
-   
+    // 2 запуск протокола и задач
+    stdio_text_protocol_init();
+    // 3 нажатие переводит светодиод в следующее состояние
+    button_task_init(led_task_next_state);
+
     while (1)
-    {   
-        profiling_start(STOPWATCH_LOOP); //часы общие:завод
+    {
+        //4  команда из протокола — в api; обработчики задач под секундомерами
+            profiling_start(STOPWATCH_LOOP); //часы общие:завод
 
     // приём символа и выполнение команды — между стартом и остановкой STOPWATCH_COMMAND
     // обработчик светодиода — STOPWATCH_LED, кнопки — STOPWATCH_BUTTON, π — STOPWATCH_PI

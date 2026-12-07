@@ -15,22 +15,45 @@ add_compile_options(-Wall)
 add_subdirectory(../libs ${CMAKE_BINARY_DIR}/libs)
 
 
-add_executable(${PROJECT_NAME}
-    ${CMAKE_CURRENT_SOURCE_DIR}/main.c
-    ${CMAKE_CURRENT_SOURCE_DIR}/api/api.c
-    ${CMAKE_CURRENT_SOURCE_DIR}/led-task/led-task.c
-    ${CMAKE_CURRENT_SOURCE_DIR}/button-task/button-task.c
-    ${CMAKE_CURRENT_SOURCE_DIR}/pi-task/pi-task.c
+# железо прибора: единственное место проекта с SDK
+add_library(platform STATIC
+    platform/platform.c
+)
+# путь к заголовкам — папка проекта, platform подключает pico_stdlib как PRIVATE;
+# через этот путь logic находит и firmware.h
+target_include_directories(platform  PUBLIC
+    include
+) 
 
-
+target_link_libraries(systime PRIVATE
+    pico_stdlib
 )
 
-target_include_directories(${PROJECT_NAME} PRIVATE
-    ${CMAKE_CURRENT_SOURCE_DIR}/api
-    ${CMAKE_CURRENT_SOURCE_DIR}/led-task
-    ${CMAKE_CURRENT_SOURCE_DIR}/button-task
-    ${CMAKE_CURRENT_SOURCE_DIR}/pi-task
-    ${CMAKE_CURRENT_SOURCE_DIR}
+
+
+# логика прибора: задачи и команды, без SDK
+add_library(logic STATIC
+    # исходники api, led-task, button-task и pi-task
+    api/api.c
+    api/api-callbacks.c
+    led-task/led-task.c
+    button-task/button-task.c
+    pi-task/pi-task.c
+)
+# путь к заголовкам — папка logic
+# stdio_text_protocol — PUBLIC, остальные библиотеки — PRIVATE
+target_include_directories(logic  PUBLIC
+    include
+)
+
+target_link_libraries(systime PRIVATE
+    pico_stdlib
+)
+
+
+
+add_executable(${PROJECT_NAME}
+    main.c
 )
 
 target_link_libraries(${PROJECT_NAME}
