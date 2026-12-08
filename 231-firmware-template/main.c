@@ -41,6 +41,8 @@ int main()
     // 3 нажатие переводит светодиод в следующее состояние
     button_task_init(led_task_next_state);
 
+    led_task_init();
+;
 
     while (1)
     {    
