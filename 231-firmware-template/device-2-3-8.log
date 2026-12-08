@@ -1,0 +1,132 @@
+задание: 2.3.8
+проект: 231-firmware-template
+устройство: 2e8a:000a
+серийный номер: 5303284748D5599C
+порт: /dev/ttyACM0
+начало: 2026-12-08T08:05:20
+   0.000 --> 
+   0.504 --> help
+   0.504 <-- help
+   0.504 <-- help            list of commands
+   0.504 <-- info            device passport
+   0.504 <-- led_enable      led_enable
+   0.504 <-- led_disable     led_disable
+   0.504 <-- led_blink       led_blink
+   0.504 <-- led_period      led_period
+   0.505 <-- button          button
+   0.505 <-- pi_start        pi_start
+   0.505 <-- pi              pi
+   0.555 <-- profiling       profiling
+   0.555 <-- profiling_reset profiling_reset
+   0.555 <-- uptime          uptime
+   1.509 --> info
+   1.559 <-- info
+   1.559 <-- name: �
+   1.559 <-- version: 1.1.0
+   1.559 <-- project: 231-firmware-template
+   1.559 <-- repo: https://github.com/pinehed/es-student
+   1.559 <-- board: pico
+   1.559 <-- serial: 5303284748D5599C
+   1.559 <-- chip: manufacturer 0x927, part 0x0002, revision 2
+   1.559 <-- pico-sdk: 2.3.0
+   2.514 --> uptime
+   2.564 <-- uptime
+   2.564 <-- uptime: 88014 ms
+   3.518 -->    uptime    
+   3.569 <-- uptime
+   4.524 --> upx<BS>time
+   4.575 <-- error: command longer than 63 characters or 4 argumentsupx<BS> <BS>time
+   4.575 <-- error: unknown command '', try help
+   5.531 --> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+   5.581 <-- xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+   6.535 --> led_period 1 2 3 4 5
+   6.585 <-- error: command longer than 63 characters or 4 argumentsled_period 1 2 3 4 5
+   7.543 --> blink
+   7.593 <-- error: command longer than 63 characters or 4 argumentsblink
+   7.593 <-- error: usage led_period <period_ms>
+   8.549 --> led_enable
+   8.599 <-- led_enable
+   8.599 <-- led: on, period 0 ms
+   9.554 --> led_disable
+   9.604 <-- led_disable
+   9.605 <-- led: off, period 0 ms
+  10.560 --> led_period 2000
+  10.610 <-- led_period 2000
+  10.619 <-- led: off, period 2000 ms
+  11.574 --> led_blink
+  11.624 <-- led_blink
+  11.624 <-- led: blink, period 2000 ms
+  12.579 --> led_period
+  12.629 <-- led_period
+  12.629 <-- error: usage led_period <period_ms>
+  13.584 --> led_period 5x
+  13.634 <-- led_period 5x
+  13.635 <-- error: usage led_period <period_ms>
+  14.590 --> led_period -1
+  14.641 <-- led_period -1
+  14.641 <-- error: usage led_period <period_ms>
+  15.596 --> led_period 4294967296
+  15.646 <-- led_period 4294967296
+  15.646 <-- error: usage led_period <period_ms>
+  16.601 --> led_period 0
+  16.651 <-- led_period 0
+  16.651 <-- error: period_ms must be greater than 0
+  17.606 --> led_period 1000
+  17.657 <-- led_period 1000
+  17.657 <-- led: blink, period 1000 ms
+  18.612 --> button
+  18.663 <-- button
+  18.663 <-- button: pressed, presses 1
+  19.618 --> pi
+  19.668 <-- pi
+  19.668 <-- pi: not started
+  20.624 --> pi_start 0
+  20.674 <-- pi_start 0
+  20.674 <-- error: terms must be greater than 0
+  21.629 --> pi_start 5x
+  21.679 <-- pi_start 5x
+  21.679 <-- error: usage pi_start [<terms>]
+  22.633 --> pi_start 10 20
+  22.683 <-- pi_start 10 20
+  22.683 <-- error: usage pi_start [<terms>]
+  23.637 --> profiling_reset
+  23.688 <-- profiling_reset
+  24.642 --> pi_start
+  24.692 <-- pi_start
+  24.692 <-- error: usage pi_start [<terms>]
+  25.144 --> pi
+  25.194 <-- pi
+  25.195 <-- pi: not started
+  25.647 --> pi_start 1000
+  25.697 <-- pi_start 1000
+  25.697 <-- pi: started,  1000 terms
+  26.149 --> uptime
+  26.199 <-- uptime
+  26.199 <-- uptime: 111649 ms
+  26.652 --> p
+  32.679 --> i
+  32.729 <-- pi
+  32.729 <-- pi: 3.140592654000000000000 in ms
+  33.684 --> profiling
+  33.685 <-- profiling
+  33.685 <-- loop count     704386 mean 187.93 us  max 109138409 us
+  33.685 <-- command count     704386 mean 3701.46 us  max 109138407 us
+  33.685 <-- led count     704386 mean 272.52 us  max 25 us
+  33.685 <-- button count     704386 mean 292.85 us  max 22 us
+  33.736 <-- pi count     704386 mean 167.74 us  max 541 us
+  34.690 --> pi_start 100000
+  34.740 <-- pi_start 100000
+  34.740 <-- pi: started,  100000 terms
+  35.695 --> pi
+  35.745 <-- pi
+  35.745 <-- pi: 3.141582654000000000000 in ms
+  36.700 --> profiling_reset
+  36.750 <-- profiling_reset
+  37.705 --> profiling
+  37.707 <-- profiling
+  37.707 <-- loop count      70635 mean 20454.86 us  max 122201405 us
+  37.707 <-- command count      70635 mean 17876.17 us  max 122201403 us
+  37.707 <-- led count      70635 mean 272.36 us  max 5 us
+  37.707 <-- button count      70635 mean 292.83 us  max 16 us
+  37.757 <-- pi count      70635 mean 166.05 us  max 19 us
+итог: отправлено кадров 36, принято строк 89
