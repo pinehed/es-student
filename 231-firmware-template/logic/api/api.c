@@ -6,9 +6,9 @@
 #include "pi-task/pi-task.h"
 #include "device/device.h"
 #include "profiling/profiling.h" 
-#include "stdio-text-protocol.h"
+#include "stdio-text-protocol/stdio-text-protocol.h"
 #include "systime/systime.h"
-#include "firmware.h"
+//#include "../firmware.h"
 
 #include <stdio.h>
 #include <string.h>
@@ -18,7 +18,7 @@
 // Число без знака из десятичной записи. false — в записи не только цифры
 // или число не помещается в uint32_t.
 
-static bool aaa_parse_u32(const char *text, uint32_t *value)
+bool aaa_parse_u32(const char *text, uint32_t *value)
 {
     // strtoul приняла бы и знак: из "-1" получилось бы 4294967295
     if (!isdigit((unsigned char)text[0]))
@@ -42,7 +42,7 @@ static bool aaa_parse_u32(const char *text, uint32_t *value)
 void api_handle_help (void)
 {
     printf("%-15s %s\n","help", "list of commands");
-    for (uint i = 0; i <api_command_count; i++)
+    for (uint32_t i = 0; i <api_command_count; i++)
     {
          printf("%-15s %s\n",api_commands[i].name, api_commands[i].help);
     }
@@ -64,7 +64,7 @@ void api_handle(const command_t *command)
     }
  
 // 3  -1 Если имя есть в таблице, вызывает его обработчик.
-    for (uint i = 0; i < api_command_count; i++)
+    for (uint32_t i = 0; i < api_command_count; i++)
     {
         if (strcmp(command->name, api_commands[i].name) == 0)
         {

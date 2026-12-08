@@ -1,6 +1,3 @@
-
-
-
 #include <stdio.h>
 #include <string.h>
 
@@ -40,14 +37,17 @@ int main()
     LOG_INF("%s %s\n", FIRMWARE_NAME, FIRMWARE_VERSION); //При запуске имя и версию прошивки выводит 
     // 2 запуск протокола и задач
     stdio_text_protocol_init();
+
     // 3 нажатие переводит светодиод в следующее состояние
     button_task_init(led_task_next_state);
 
+
     while (1)
-    {
+    {    
         //4  команда из протокола — в api; обработчики задач под секундомерами
             profiling_start(STOPWATCH_LOOP); //часы общие:завод
 
+            
     // приём символа и выполнение команды — между стартом и остановкой STOPWATCH_COMMAND
     // обработчик светодиода — STOPWATCH_LED, кнопки — STOPWATCH_BUTTON, π — STOPWATCH_PI
       

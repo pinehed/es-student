@@ -1,6 +1,7 @@
 #include "pi-task/pi-task.h"
 
-#include "pico/stdlib.h"
+#include <stdbool.h>
+#include <stdint.h>
 
 #define PI_TERMS_PER_CALL 100
 
@@ -58,7 +59,7 @@ pi_state_t pi_task_get_result(double *result)
     if (pi_state != PI_STATE_READY) {
         return pi_state;
     }
-    if(result != NULL)   //указатель, которому можно присвоить значение для cmd_pi_start
+    if(result != 0)   //указатель, которому можно присвоить значение для cmd_pi_start
     {
         *result = pi_result;
     }

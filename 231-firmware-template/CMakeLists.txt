@@ -15,6 +15,8 @@ add_compile_options(-Wall)
 add_subdirectory(../libs ${CMAKE_BINARY_DIR}/libs)
 
 
+
+
 # железо прибора: единственное место проекта с SDK
 add_library(platform STATIC
     platform/platform.c
@@ -22,7 +24,7 @@ add_library(platform STATIC
 # путь к заголовкам — папка проекта, platform подключает pico_stdlib как PRIVATE;
 # через этот путь logic находит и firmware.h
 target_include_directories(platform  PUBLIC
-    include
+    platform
 ) 
 target_link_libraries(platform PRIVATE
     pico_stdlib
@@ -42,12 +44,11 @@ add_library(logic STATIC
 # путь к заголовкам — папка logic
 # stdio_text_protocol — PUBLIC, остальные библиотеки — PRIVATE
 target_include_directories(logic  PUBLIC
-    include
-)
+    logic)
 
 target_link_libraries(logic 
     PUBLIC
-         stdio_text_protocol
+         stdio-text-protocol
     PRIVATE
         platform
         
@@ -56,6 +57,7 @@ target_link_libraries(logic
         device
         profiling
 )
+
 
 
 add_executable(${PROJECT_NAME}
@@ -71,7 +73,10 @@ target_link_libraries(${PROJECT_NAME}
     device
     profiling
     stdio-text-protocol 
-    
+
+    logic
+    platform
+  
 )
 
 # выключатель профилирования: 0 — вызовов секундомеров в образе нет

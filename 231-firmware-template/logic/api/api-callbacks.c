@@ -1,18 +1,15 @@
 #include "api/api.h" //?
 #include "api/api-commands.h"
 
+#include "led-task/led-task.h"
+#include "pi-task/pi-task.h"
+#include "device/device.h"
+#include "profiling/profiling.h" 
+#include "stdio-text-protocol/stdio-text-protocol.h"
+#include "systime/systime.h"
+//#include "../firmware.h"
 
 
-// обработчик команды: получает имя и аргументы
-typedef void (*api_callback_t)(const command_t *command);
-
-// команда прибора: имя, справка для help и обработчик
-typedef struct
-{
-    const char *name;
-    const char *help;
-    api_callback_t callback;
-} api_command_t;
 
 
 static void cmd_info(const command_t *command)
@@ -88,7 +85,7 @@ static void cmd_button (const command_t *command)
 //число пи методом Лейбница
 // прикидка: за член ряда 4 операции с double, 175 + 110 + 190 + 110 = 585 тактов;
 // 1 000 000 членов по 585 тактов при 125 МГц — около 4,7 с
-const uint CALC_PI_TERMS = 1000000;
+const uint32_t CALC_PI_TERMS = 1000000;
 volatile double pi_result;//обращения через volatile компилятор не выбрасывает и не переставляет друг относительно друга. Без этого слова компилятор вправе перенести расчёт за второе чтение часов. Результат от этого не изменится, но замер измерит пустое место.
 
 static void cmd_pi_start(const command_t *command)
@@ -108,7 +105,7 @@ static void cmd_pi_start(const command_t *command)
         return;
     }
 
-    if (pi_task_get_result(NULL) == PI_STATE_RUNNING)
+    if (pi_task_get_result(0) == PI_STATE_RUNNING)
     {
         printf("pi is busy\n");
         return;
@@ -196,4 +193,4 @@ const api_command_t api_commands[] = {
 
 
 //command_count  - cчитаем длину 
-const uint api_command_count = sizeof(commands) / sizeof(commands[0]);
+const uint32_t api_command_count = sizeof(api_commands) / sizeof(api_commands[0]);

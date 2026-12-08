@@ -1,6 +1,6 @@
 #include "button-task/button-task.h"
 
-#include "platform/platform.h"
+#include "../platform/platform.h"
 #include "systime/systime.h"
 
 typedef enum {
@@ -13,10 +13,15 @@ typedef enum {
 static button_state_t button_state;
 static uint64_t last_us;
 
-const uint DEBOUNCE_MS = 20*1000; //константа задержки
+const uint32_t DEBOUNCE_MS = 20*1000; //константа задержки
 
 uint32_t get_press_count = 0;
 
+button_task_callback_t press = 0;
+void button_task_init(button_task_callback_t on_press)
+{
+    press = on_press;
+}
 
 void button_task_handle(void)
 {
@@ -52,20 +57,17 @@ void button_task_handle(void)
         break;
     case BUTTON_STATE_OFF_TO_ON:
         if (state && (start_us - last_us >= DEBOUNCE_MS))
-            {button_state = BUTTON_STATE_ON;
+        {   button_state = BUTTON_STATE_ON;
                  // увеличиваем счётчик и вызываем led_task_next_state()
             get_press_count++;
-            led_task_next_state();}
+             if (press!=0)
+                {press();}
+        }
         if (!state)
             {button_state = BUTTON_STATE_OFF;}
         break;
-    
-       
-    }
-    
+    }  
 }
-
-
 
 bool button_task_is_pressed(void)
 {
