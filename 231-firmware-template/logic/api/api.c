@@ -13,6 +13,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <errno.h>
+#include <ctype.h>
 
 //Разбор числового аргумента = т2.3.8
 // Число без знака из десятичной записи. false — в записи не только цифры
