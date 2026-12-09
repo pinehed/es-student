@@ -111,9 +111,11 @@ static void cmd_pi_start(const command_t *command)
         return;
     }
 
-    pi_task_start(terms);
-    printf("pi: started, %d terms \n",
+    printf("pi: started, %d terms\n",
         CALC_PI_TERMS);
+
+    pi_task_start(terms);
+
 }
 
 
@@ -128,7 +130,7 @@ static void cmd_pi(const command_t *command)
         printf("pi: running\n");
         break;
     case PI_STATE_READY:
-        printf("pi: %.21f in %d ms\n", //для большей точности не  %f 
+        printf("pi: %f in %d ms\n", //для большей точности не  %f 
         pi);
         break;
     };

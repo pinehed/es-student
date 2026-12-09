@@ -61,6 +61,8 @@ const command_t *stdio_text_protocol_handle(void)
                     if (current_stdio_text_protocol_handle.argc >= STDIO_TEXT_PROTOCOL_MAX_ARGS) //вышли за максимум
                     {
                         current_stdio_text_protocol_handle.truncated = true; 
+                        line_length = 0;
+                        over = false;
                         return &current_stdio_text_protocol_handle; //возвращаем команду неправильную
                     }
                     current_stdio_text_protocol_handle.argv[current_stdio_text_protocol_handle.argc]=&line[j+1];

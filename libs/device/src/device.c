@@ -3,6 +3,7 @@
 #include "device/device.h"
 #include "logging/log.h" 
 #include <stdio.h>
+#include <string.h>
 #include "pico/unique_id.h"
 #include "hardware/regs/addressmap.h"
 #include "hardware/regs/sysinfo.h"
