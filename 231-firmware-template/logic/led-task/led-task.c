@@ -73,28 +73,11 @@ void led_task_handle(void)
     }
 }
 
-void print_led_state(void)
-{    
-    const char *state_on = "on";    
-    const char *state_off = "off";    
-    const char *state_blink = "blink";
-    const char *state_curr;    
 
-    switch (led_state)
-    {
-    case LED_STATE_OFF:
-        state_curr = state_off;
-        break;
-    case LED_STATE_ON:
-      state_curr = state_on;
-        break;
-    case LED_STATE_BLINK:
-      state_curr = state_blink;
-        break;
-    }
-    //printf("led: %s, period %lu ms\n", state_curr, led_task_get_period_ms());
+led_state_t led_task_get_state(void)
+{
+    return led_state;
 }
-
 void led_task_next_state(void)
 {
     switch (led_state) 
