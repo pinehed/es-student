@@ -1,5 +1,6 @@
 #include "profiling/profiling.h" 
 #include "pico/stdlib.h"
+#include <string.h>
 
 
 

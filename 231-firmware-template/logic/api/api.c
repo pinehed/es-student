@@ -52,7 +52,7 @@ void api_handle(const command_t *command)
 {// 1 Команду с пометкой truncated она не выполняет и отвечает error: command longer than 63 characters or 4 arguments.
     if (command->truncated)
     {
-        printf ("error: command longer than 63 characters or 4 arguments");
+        printf ("error: command longer than 63 characters or 4 arguments\n");
         return; //// return - выполнить и выкинуть из всего цикла api_handle.
     }
 
