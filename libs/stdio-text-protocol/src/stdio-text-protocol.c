@@ -6,7 +6,7 @@
 
 
 //буфер строки
-#define LINE_SIZE 32
+#define LINE_SIZE 64
 char line[LINE_SIZE];
 uint line_length = 0;
 bool over = false; //флаг переполнено строка
@@ -92,7 +92,9 @@ const command_t *stdio_text_protocol_handle(void)
     }
     // 5  печатный символ: кладём в буфер и повторяем в терминал;
     if ((line_length+1) < LINE_SIZE)
-    {
+    {  
+        if ((symbol == ' ') && (line_length==0))
+            return NULL;
         line[line_length] = (char)symbol; //в буфер
         line_length = line_length + 1;
         putchar(symbol); //вывод на экран
