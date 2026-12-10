@@ -7,6 +7,7 @@
 #include "profiling/profiling.h" 
 #include "stdio-text-protocol/stdio-text-protocol.h"
 #include "systime/systime.h"
+#include <string.h>
 //#include "../firmware.h"
 
 
@@ -166,7 +167,7 @@ static void cmd_profiling(const command_t *command)
         profiling_result_t result;
         if  (profiling_get(id, &result))
         {
-            printf("%-10s count %10d mean %.2f us  max %d us\n",
+            printf("%-10s count %10ld mean %.2f us  max %ld us\n",
                 result.name,
                 result.nn,
                 result.sr,
@@ -192,7 +193,7 @@ static void uptime(void)
     printf("uptime: %llu ms\n", systime_ms());
 }
 
-static void cmd_uptime(void)
+static void cmd_uptime(const command_t *command)
 {
     // 2_1_5 чтение по адресу
     uptime(); 
