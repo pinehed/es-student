@@ -2,6 +2,7 @@
 #include "api/api-commands.h"
 
 #include "led-task/led-task.h"
+#include "button-task/button-task.h"
 #include "pi-task/pi-task.h"
 #include "device/device.h"
 #include "profiling/profiling.h" 
@@ -25,7 +26,7 @@ static void cmd_info(const command_t *command)
     printf("repo: %s\n", info.repo);
     printf("board: %s\n", info.board);
     printf("serial: %s\n", info.serial);
-    printf("chip: manufacturer 0x%03x, part 0x%04x, revision %u\n", info.manufacturer, info.part, info.revision);
+    printf("chip: manufacturer 0x%03lx, part 0x%04lx, revision %lu\n", info.manufacturer, info.part, info.revision);
     printf("pico-sdk: %s\n", info.pico_sdk);
 
 }
@@ -36,7 +37,7 @@ void print_led_state(void)
     const char *state_on = "on";    
     const char *state_off = "off";    
     const char *state_blink = "blink";
-    const char *state_curr;    
+    const char *state_curr = state_off;    
 
     switch (led_task_get_state())
     {
@@ -97,7 +98,7 @@ static void cmd_led_blink(const command_t *command)
 
 static void cmd_button (const command_t *command)
 {   
-    printf("button: %s, presses %d\n",
+    printf("button: %s, presses %lu\n",
         (button_task_is_pressed() ?  "pressed" : "released"),
         button_task_get_press_count());
 }
@@ -132,7 +133,7 @@ static void cmd_pi_start(const command_t *command)
         return;
     }
 
-    printf("pi: started, %d terms\n",
+    printf("pi: started, %lu terms\n",
         CALC_PI_TERMS);
 
     pi_task_start(terms); //вышний принтф был ниже 
@@ -152,7 +153,7 @@ static void cmd_pi(const command_t *command)
         break;
     case PI_STATE_READY:
         printf("pi: %f in %d ms\n", //для большей точности не  %f 
-        pi);
+        pi, 0);
         break;
     };
 }
@@ -167,7 +168,7 @@ static void cmd_profiling(const command_t *command)
         profiling_result_t result;
         if  (profiling_get(id, &result))
         {
-            printf("%-10s count %10ld mean %.2f us  max %ld us\n",
+            printf("%-10s count %-10ld mean %.2f us  max %ld us\n",
                 result.name,
                 result.nn,
                 result.sr,
