@@ -7,7 +7,7 @@
 #include "profiling/profiling.h" 
 #include "stdio-text-protocol/stdio-text-protocol.h"
 #include "systime/systime.h"
-#include <string.h>
+#include <stdio.h>
 //#include "../firmware.h"
 
 
