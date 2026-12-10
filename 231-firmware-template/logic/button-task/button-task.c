@@ -30,7 +30,6 @@ void button_task_handle(void)
 
     // читаем часы
     uint64_t start_us = systime_us();
-    uint64_t spent_us = systime_us() - start_us;
 
     switch (button_state)
     {

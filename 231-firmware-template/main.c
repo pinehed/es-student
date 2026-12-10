@@ -9,6 +9,8 @@
 #include "device/device.h"
 #include "profiling/profiling.h"
 #include "stdio-text-protocol/stdio-text-protocol.h"
+#include "platform/platform.h"
+#include "api/api.h"
 #include "firmware.h"
 
 
