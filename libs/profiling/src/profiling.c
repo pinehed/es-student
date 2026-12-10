@@ -22,17 +22,23 @@ void profiling_stopwatch_init(uint32_t id, const char *name)
     stopwatch[id].max= 0;
     stopwatch[id].avg_sum= 0;
     stopwatch[id].on_or_off = true;
-
+    stopwatch[id].started = false;
 }
 
 #if PROFILING_ENABLED
 void profiling_start(uint32_t id)
 {
+    stopwatch[id].started = true;
     stopwatch[id].previous_us = time_us_32();
 }
 
 void profiling_stop(uint32_t id)
-{   stopwatch[id].nn ++;
+{   
+    if(!stopwatch[id].started)
+        return;
+    stopwatch[id].started = false;
+    
+    stopwatch[id].nn ++;
     uint32_t now_us = time_us_32();
     uint32_t iteration_us = now_us - stopwatch[id].previous_us;
 
@@ -41,8 +47,8 @@ void profiling_stop(uint32_t id)
         stopwatch[id].max = iteration_us;
     }
     // обновление среднего — шаг 3
-    stopwatch[id].avg_sum = stopwatch[id].avg_sum + ((uint64_t)iteration_us << FRACTION_SHIFT);
-    stopwatch[id].sr = ((float)stopwatch[id].avg_sum)/stopwatch[id].nn;
+    stopwatch[id].avg_sum = stopwatch[id].avg_sum + ((uint64_t)iteration_us /*<< FRACTION_SHIFT*/);
+    stopwatch[id].sr = ((double)stopwatch[id].avg_sum)/((double)stopwatch[id].nn);
 
 }
 #endif
@@ -58,7 +64,8 @@ bool profiling_get(uint32_t id, profiling_result_t *result)
 }
 
 void profiling_reset(void)
-{   for(uint32_t id = 0; id < PROFILING_N; id++)
+{      
+    for(uint32_t id = 0; id < PROFILING_N; id++)
     {
         stopwatch[id].nn = 0;
         stopwatch[id].previous_us =0;
@@ -66,6 +73,7 @@ void profiling_reset(void)
         
         stopwatch[id].max= 0;
         stopwatch[id].avg_sum= 0;
+        stopwatch[id].started= false;
     }
 }
 

@@ -9,8 +9,9 @@ typedef struct {   //Результат profiling_result_t хранит имя, 
     uint32_t max;
 
     uint32_t previous_us; 
-    uint32_t avg_sum; //сумма замеров одного секундомера переполнится  через 71 минуту.
+    uint64_t avg_sum; //сумма замеров одного секундомера переполнится  через 71 минуту.
     bool on_or_off;
+    bool started;
 } profiling_result_t; 
 
 #define PROFILING_N 5
