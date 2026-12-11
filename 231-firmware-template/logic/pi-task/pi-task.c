@@ -21,7 +21,7 @@ static uint32_t pi_time_end;
 
 void pi_task_start(int n)
 {
-    pi_n = n*1000;
+    pi_n = n;
     pi_k = 0;
     pi_sum = 0.0;
     pi_sign = 1.0;
