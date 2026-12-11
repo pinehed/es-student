@@ -107,8 +107,6 @@ static void cmd_button (const command_t *command)
 //число пи методом Лейбница
 // прикидка: за член ряда 4 операции с double, 175 + 110 + 190 + 110 = 585 тактов;
 // 1 000 000 членов по 585 тактов при 125 МГц — около 4,7 с
-const uint32_t CALC_PI_TERMS = 1000000;
-volatile double pi_result;//обращения через volatile компилятор не выбрасывает и не переставляет друг относительно друга. Без этого слова компилятор вправе перенести расчёт за второе чтение часов. Результат от этого не изменится, но замер измерит пустое место.
 
 static void cmd_pi_start(const command_t *command)
 {
@@ -133,11 +131,10 @@ static void cmd_pi_start(const command_t *command)
         return;
     }
 
-    printf("pi: started, %lu terms\n",
-        terms);
+    uint32_t pi_terms;
+    pi_task_start(terms, &pi_terms);
 
-    pi_task_start(terms); //вышний принтф был ниже 
-
+    printf("pi: started, %lu terms\n", pi_terms);
 }
 
 
