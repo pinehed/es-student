@@ -107,23 +107,11 @@ static void cmd_button (const command_t *command)
 //число пи методом Лейбница
 // прикидка: за член ряда 4 операции с double, 175 + 110 + 190 + 110 = 585 тактов;
 // 1 000 000 членов по 585 тактов при 125 МГц — около 4,7 с
+const uint32_t CALC_PI_TERMS = 1000000;
 
 static void cmd_pi_start(const command_t *command)
 {
     uint32_t terms;
-
-    if (command->argc != 1 || !aaa_parse_u32(command->argv[0], &terms))
-    {
-        printf("error: usage pi_start [<terms>] \n");
-        return;
-    }
-
-    // годится ли такой период, решает задача светодиода
-    if (terms == 0)
-    {
-        printf("error: terms must be greater than 0\n");
-        return;
-    }
 
     if (pi_task_get_result(0,0) == PI_STATE_RUNNING)
     {
@@ -131,10 +119,28 @@ static void cmd_pi_start(const command_t *command)
         return;
     }
 
-    uint32_t pi_terms;
-    pi_task_start(terms, &pi_terms);
+    if (command->argc ==0)
+    {
+        terms = CALC_PI_TERMS;
+    }
+    else if (command->argc > 1 || !aaa_parse_u32(command->argv[0], &terms))
+    {
+        printf("error: usage pi_start [<terms>] \n");
+        return;
+    }
 
-    printf("pi: started, %lu terms\n", pi_terms);
+            // годится ли такой период, решает задача светодиода
+    if (terms == 0)
+    {
+        printf("error: terms must be greater than 0\n");
+        return;
+    }
+
+
+    pi_task_start(terms);
+
+    printf("pi: started, %lu terms\n", terms);
+
 }
 
 

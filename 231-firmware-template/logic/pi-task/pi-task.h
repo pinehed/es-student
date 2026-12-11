@@ -3,7 +3,7 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-void pi_task_start(int n, uint32_t *pi_terms);
+void pi_task_start(int n);
 void pi_task_handle(void);
 
 

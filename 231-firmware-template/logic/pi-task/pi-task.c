@@ -19,7 +19,7 @@ static uint32_t pi_time_start;
 static uint32_t pi_time_end;
 
 
-void pi_task_start(int n, uint32_t *pi_terms)
+void pi_task_start(int n)
 {
     pi_n = n*1000;
     pi_k = 0;
@@ -29,10 +29,6 @@ void pi_task_start(int n, uint32_t *pi_terms)
     //pi_running = true;
     pi_state = PI_STATE_RUNNING;
     pi_time_start = systime_us();
-    if(pi_terms != 0) 
-    {
-        *pi_terms = pi_n;
-    }
 }
 
 void pi_task_handle(void)
