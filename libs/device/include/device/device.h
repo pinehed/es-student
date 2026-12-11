@@ -13,10 +13,7 @@
 
 
 typedef struct
-{   char name[20]; 
-    char version[10];
-    char project[30];
-    char repo[50];
+{
     char board [30];
     char serial[35];
     uint32_t manufacturer;

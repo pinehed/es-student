@@ -9,7 +9,7 @@
 #include "stdio-text-protocol/stdio-text-protocol.h"
 #include "systime/systime.h"
 #include <stdio.h>
-//#include "../firmware.h"
+#include "../../firmware.h"
 
 
 
@@ -20,10 +20,10 @@ static void cmd_info(const command_t *command)
     device_get_info(&info);
 
     // печатаем пять строк паспорта
-    printf("name: %s\n", info.name);
-    printf("version: %s\n",info.version);
-    printf("project: %s\n", info.project);
-    printf("repo: %s\n", info.repo);
+    printf("name: %s\n", FIRMWARE_NAME);
+    printf("version: %s\n",FIRMWARE_VERSION);
+    printf("project: %s\n", FIRMWARE_PROJECT);
+    printf("repo: %s\n", FIRMWARE_REPO );
     printf("board: %s\n", info.board);
     printf("serial: %s\n", info.serial);
     printf("chip: manufacturer 0x%03lx, part 0x%04lx, revision %lu\n", info.manufacturer, info.part, info.revision);
@@ -127,14 +127,14 @@ static void cmd_pi_start(const command_t *command)
         return;
     }
 
-    if (pi_task_get_result(0) == PI_STATE_RUNNING)
+    if (pi_task_get_result(0,0) == PI_STATE_RUNNING)
     {
         printf("error: pi is busy\n");
         return;
     }
 
     printf("pi: started, %lu terms\n",
-        CALC_PI_TERMS);
+        terms);
 
     pi_task_start(terms); //вышний принтф был ниже 
 
@@ -143,7 +143,8 @@ static void cmd_pi_start(const command_t *command)
 
 static void cmd_pi(const command_t *command)
 {   double pi;
-    switch (pi_task_get_result(&pi))
+    uint32_t pi_time;
+    switch (pi_task_get_result(&pi, &pi_time))
     {
     case PI_STATE_NOT_STARTED:
         printf("pi: not started\n");
@@ -152,8 +153,8 @@ static void cmd_pi(const command_t *command)
         printf("pi: running\n");
         break;
     case PI_STATE_READY:
-        printf("pi: %f in %d ms\n", //для большей точности не  %f 
-        pi, 0);
+        printf("pi: %.15f in %ld ms\n", //для большей точности не  %f 
+        pi, pi_time);
         break;
     };
 }

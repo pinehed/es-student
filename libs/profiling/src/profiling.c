@@ -3,13 +3,6 @@
 #include <string.h>
 
 
-
-// ближайшая степень двойки 2^19 = 524 288, среднее помнит около секунды
-#define AVG_SHIFT 19
-
-// замер в 1/256 долях микросекунды, чтобы среднее не теряло дробную часть
-#define FRACTION_SHIFT 8
-
 profiling_result_t stopwatch[PROFILING_N];
 
 
@@ -26,7 +19,7 @@ void profiling_stopwatch_init(uint32_t id, const char *name)
 }
 
 #if PROFILING_ENABLED
-void profiling_start(uint32_t id)
+void profiling_start(uint32_t id) // счетчик да\нет для проф.стоп: включили ли профайлинг или был проф.резет?
 {
     stopwatch[id].started = true;
     stopwatch[id].previous_us = time_us_32();
@@ -47,7 +40,7 @@ void profiling_stop(uint32_t id)
         stopwatch[id].max = iteration_us;
     }
     // обновление среднего — шаг 3
-    stopwatch[id].avg_sum = stopwatch[id].avg_sum + ((uint64_t)iteration_us /*<< FRACTION_SHIFT*/);
+    stopwatch[id].avg_sum = stopwatch[id].avg_sum + ((uint64_t)iteration_us);
     stopwatch[id].sr = ((double)stopwatch[id].avg_sum)/((double)stopwatch[id].nn);
 
 }
