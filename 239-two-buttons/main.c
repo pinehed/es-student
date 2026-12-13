@@ -41,11 +41,10 @@ int main()
     stdio_text_protocol_init();
 
     // 3 нажатие переводит светодиод в следующее состояние
-    button_task_init(led_task_next_state);
-    button2_task_init(led_task_next_period);
+    button_task_init(0, led_task_next_state);
+    button_task_init(1, led_task_next_period);
 
     led_task_init();
-;
 
     while (1)
     {    

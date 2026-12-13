@@ -41,10 +41,10 @@ bool platform_led_get(void)
 // 2.нажата ли кнопка сейчас, без подавления дребезга
 bool platform_button_read(platform_button_t buttonN)
 {  
-    switch (led_state) 
+    switch (buttonN) 
     {
     case button1:
-        return gpio_get(BUTTON1_PIN);
+        return gpio_get(BUTTON_PIN);
     case button2:
        return gpio_get(BUTTON2_PIN);
     }

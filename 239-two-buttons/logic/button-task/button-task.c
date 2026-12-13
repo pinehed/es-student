@@ -14,8 +14,8 @@ const uint32_t DEBOUNCE_MS = 20*1000; //константа задержки
 
 
 typedef struct {   
-    static button_state_t button_state;
-    static uint64_t last_us;
+    button_state_t button_state;
+    uint64_t last_us;
     uint32_t get_press_count;
     button_task_callback_t press;
     platform_button_t button_platf;
