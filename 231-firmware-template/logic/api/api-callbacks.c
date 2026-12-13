@@ -98,9 +98,12 @@ static void cmd_led_blink(const command_t *command)
 
 static void cmd_button (const command_t *command)
 {   
-    printf("button: %s, presses %lu\n",
-        (button_task_is_pressed() ?  "pressed" : "released"),
-        button_task_get_press_count());
+    printf("button 1: %s, presses %lu\n",
+        (button_task_is_pressed(0) ?  "pressed" : "released"),
+        button_task_get_press_count(0));
+   printf("button 2: %s, presses %lu\n",
+        (button_task_is_pressed(1) ?  "pressed" : "released"),
+        button_task_get_press_count(1));
 }
 
 
