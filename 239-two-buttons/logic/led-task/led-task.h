@@ -10,6 +10,8 @@ typedef enum {
     LED_STATE_BLINK,
 } led_state_t; //перечисляемый тип. Даёт имена набору целых значений
 
+
+
 void led_task_init(void);
 void led_task_handle(void);
 
@@ -23,4 +25,16 @@ uint32_t led_task_get_period_ms(void);
 
 //void print_led_state(void);
 
-void led_task_next_state(void);
+void led_task_next_state(void); //button
+
+//button2 
+
+typedef enum {
+    LED_PERIOD_250,
+    LED_PERIOD_500,
+    LED_PERIOD_1000,
+} led_period_t; 
+
+void led_task_set_period(led_period_t state_led_period);
+
+void led_task_next_period(void);  //button2 

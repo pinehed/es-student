@@ -94,3 +94,45 @@ void led_task_next_state(void)
         break;
     }
 }
+
+
+//BUTTON 2 переводит период на следующий из круга 250 → 500 → 1000 мс: 
+static led_periiod_t led_state_period;
+
+void led_task_set_period(led_period_t led_state_period) 
+{
+    //2-1 запоминаем состояние и выполняем действие при входе:
+    // 2 -2 «выключен» — гасим, «горит» — зажигаем, «мигает» — первое переключение сразу
+  led_state_period = state_period;
+
+    // Действие при входе: выполняется один раз, в момент перехода
+    switch (led_state_period) {
+    case LED_PERIOD_250
+        led_task_set_period_ms(250)
+        break;
+    case LED_PERIOD_500:
+        led_task_set_period_ms(500);
+        break;
+    case LED_PERIOD_1000:
+        led_task_set_period_ms(1000);
+        break;
+    }
+}
+
+void led_task_next_period(void)
+{
+    switch (led_state_period) 
+    {
+    case LED_PERIOD_250
+        led_task_set_period(LED_PERIOD_500);
+        break;
+    case LED_PERIOD_500:
+        led_task_set_period(LED_PERIOD_1000);
+        break;
+    case LED_PERIOD_1000:
+        // Первое переключение — на ближайшей итерации
+        led_task_set_period(LED_PERIOD_250);
+        break;
+    }
+
+}
