@@ -16,12 +16,36 @@ static uint64_t last_us;
 const uint32_t DEBOUNCE_MS = 20*1000; //константа задержки
 
 uint32_t get_press_count = 0;
-
+//______________________________________________________________________________
 button_task_callback_t press = 0;
+
 void button_task_init(button_task_callback_t on_press)
 {
     press = on_press;
 }
+
+
+profiling_result_t stopwatch[PROFILING_N];
+
+
+void profiling_stopwatch_init(uint32_t id, const char *name)
+{   strncpy(stopwatch[id].name, name, sizeof(stopwatch[id].name) - 1);
+    stopwatch[id].nn = 0;
+    stopwatch[id].previous_us =0;
+    stopwatch[id].sr= 0;
+
+    stopwatch[id].max= 0;
+    stopwatch[id].avg_sum= 0;
+    stopwatch[id].on_or_off = true;
+    stopwatch[id].started = false;
+}
+
+
+//____________________________________________________________________--
+
+
+
+
 
 void button_task_handle(void)
 {
