@@ -11,4 +11,6 @@ uint32_t button_task_get_press_count(uint32_t id);
 // функция, которую задача вызывает на каждое нажатие
 typedef void (*button_task_callback_t)(void);
 
-void button_task_init(uint32_t id, button_task_callback_t on_press);
+void button_task_init(uint32_t id,
+                     button_task_callback_t on_press, 
+                     button_task_callback_t on_long_press);
