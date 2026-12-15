@@ -10,7 +10,7 @@
 #include "systime/systime.h"
 #include <stdio.h>
 #include "../../firmware.h"
-#include "platform/platform.h"
+#include "../platform/platform.h"
 
 
 
@@ -74,7 +74,7 @@ static void cmd_led_period(const command_t *command)
     // ответ: состояние и период светодиода
     print_led_state();
 }
-{ "get_voltage", "voltage on GP26, ADC input 0", cmd_get_voltage },
+
 
 //	переводят светодиод в состояние «горит», «выключен», «мигает» соответственно
 static void cmd_led_enable(const command_t *command)
@@ -205,6 +205,13 @@ static void cmd_uptime(const command_t *command)
 {
     // 2_1_5 чтение по адресу
     uptime(); 
+}
+
+// напряжение на GP26 у platform, ответ voltage: <напряжение> V
+static void cmd_get_voltage(const command_t *command)
+{
+    
+    printf("voltage: %.8f V\n",platform_voltage_read());
 }
 
 

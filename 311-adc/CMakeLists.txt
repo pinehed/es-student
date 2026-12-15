@@ -5,7 +5,7 @@ set(PICO_PLATFORM rp2040)
 
 include(pico_sdk_import.cmake)
 
-project(311-adc)
+project(311_adc)
 
 pico_sdk_init()
 
