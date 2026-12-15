@@ -38,3 +38,6 @@ typedef enum {
 void led_task_set_period(led_period_t state_led_period);
 
 void led_task_next_period(void);  //button2 
+
+
+void led_task_blink(void); //button - долгое нажатие

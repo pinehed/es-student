@@ -5,7 +5,7 @@
 // 1.запускает стандартный ввод-вывод и настраивает выводы
 
 const uint BUTTON_PIN = 15;  // объявляем константу вывода светодиода
-const uint BUTTON2_PIN = 14;
+const uint BUTTON2_PIN = 19;
 const uint LED_PIN = PICO_DEFAULT_LED_PIN; //15
 
 void platform_init(void)

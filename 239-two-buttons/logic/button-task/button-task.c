@@ -2,6 +2,7 @@
 
 #include "../platform/platform.h"
 #include "systime/systime.h"
+#include <stddef.h>
 
 typedef enum {
     BUTTON_STATE_OFF,
