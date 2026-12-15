@@ -3,7 +3,7 @@
 устройство: 2e8a:000a
 серийный номер: 5303284748D5599C
 порт: /dev/ttyACM0
-начало: 2026-12-15T13:41:53
+начало: 2026-12-15T13:45:41
    0.000 --> 
    0.503 --> help
    0.505 <-- help
@@ -21,22 +21,22 @@
    0.555 <-- uptime          uptime
    0.555 <-- get_voltage     voltage on GP26, ADC input 0
    1.510 --> info
-   1.560 <-- info
-   1.560 <-- name: es-adc
-   1.560 <-- version: 1.0.0
-   1.560 <-- project: 311-adc
-   1.560 <-- repo: https://github.com/pinehed/es-student
-   1.560 <-- board: pico
-   1.560 <-- serial: 5303284748D5599C
-   1.560 <-- chip: manufacturer 0x927, part 0x0002, revision 2
-   1.560 <-- pico-sdk: 2.3.0
-   2.515 --> get_voltage
-   2.565 <-- get_voltage
-   2.566 <-- voltage: 0.56799316 V
+   1.561 <-- info
+   1.561 <-- name: es-adc
+   1.561 <-- version: 1.0.0
+   1.561 <-- project: 311-adc
+   1.561 <-- repo: https://github.com/pinehed/es-student
+   1.561 <-- board: pico
+   1.561 <-- serial: 5303284748D5599C
+   1.561 <-- chip: manufacturer 0x927, part 0x0002, revision 2
+   1.561 <-- pico-sdk: 2.3.0
+   2.516 --> get_voltage
+   2.566 <-- get_voltage
+   2.566 <-- voltage: 0.572 V
    3.521 --> get_voltage
-   3.571 <-- get_voltage
-   3.571 <-- voltage: 0.56638181 V
-   4.526 --> get_voltage
+   3.572 <-- get_voltage
+   3.572 <-- voltage: 0.564 V
+   4.527 --> get_voltage
    4.577 <-- get_voltage
-   4.577 <-- voltage: 0.56718749 V
+   4.577 <-- voltage: 0.578 V
 итог: отправлено кадров 6, принято строк 29
