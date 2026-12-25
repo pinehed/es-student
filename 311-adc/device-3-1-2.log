@@ -1,0 +1,39 @@
+задание: 3.1.2
+проект: 311-adc
+устройство: 2e8a:000a
+серийный номер: 5303284748D5599C
+порт: /dev/ttyACM0
+начало: 2026-12-25T14:43:33
+   0.000 --> 
+   0.502 --> help
+   0.504 <-- help
+   0.504 <-- help            list of commands
+   0.504 <-- info            device passport
+   0.504 <-- led_enable      led_enable
+   0.504 <-- led_disable     led_disable
+   0.504 <-- led_blink       led_blink
+   0.504 <-- led_period      led_period
+   0.504 <-- button          button
+   0.504 <-- pi_start        pi_start
+   0.504 <-- pi              pi
+   0.554 <-- profiling       profiling
+   0.554 <-- profiling_reset profiling_reset
+   0.555 <-- uptime          uptime
+   0.555 <-- get_voltage     voltage on GP26, ADC input 0
+   0.555 <-- get_temp        chip temperature, degrees Celsius
+   1.510 --> info
+   1.560 <-- info
+   1.560 <-- name: es-adc
+   1.560 <-- version: 1.0.0
+   1.560 <-- project: 311-adc
+   1.560 <-- repo: https://github.com/pinehed/es-student
+   1.560 <-- board: pico
+   1.560 <-- serial: 5303284748D5599C
+   1.560 <-- chip: manufacturer 0x927, part 0x0002, revision 2
+   1.560 <-- pico-sdk: 2.3.0
+   2.514 --> get_temp
+   2.565 <-- get_temp
+   3.519 --> get_temp
+ 109.963 --> get_temp
+ 110.975 --> get_voltage
+итог: отправлено кадров 7, принято строк 25

@@ -19,7 +19,8 @@ const uint LED_PIN = PICO_DEFAULT_LED_PIN; //15
 
 // встроенный датчик температуры — канал 4
 #define ADC_TEMP_CHANNEL 4
-volatile double temp_U; //?
+volatile double U; //?
+volatile double T; //?
 
 void platform_init(void)
 {
@@ -84,7 +85,8 @@ float platform_temp_read(void)
     // выбрать канал датчика
     adc_select_input(ADC_TEMP_CHANNEL);
     // снять отсчёт и перевести код в вольты, как в platform_voltage_read()
-    temp_U = adc_read() * ADC_VREF_V / ADC_LEVELS;
+    U = adc_read() * ADC_VREF_V / ADC_LEVELS;
     // перевести вольты в градусы по формуле шага 1
-    return (27 - (temp_U - 0,706) / 0,001721);
+    T = 27-(U-0,706)/0,001721;
+    return T;
  }
