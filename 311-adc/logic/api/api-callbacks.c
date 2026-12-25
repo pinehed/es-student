@@ -210,8 +210,13 @@ static void cmd_uptime(const command_t *command)
 // напряжение на GP26 у platform, ответ voltage: <напряжение> V
 static void cmd_get_voltage(const command_t *command)
 {
-    
     printf("voltage: %.3f V\n",platform_voltage_read());
+}
+
+// температура у platform, ответ temp: <температура> C
+static void cmd_get_temp(const command_t *command)
+{
+    printf("temp:: %.1f C\n",platform_temp_read());
 }
 
 
@@ -228,6 +233,7 @@ const api_command_t api_commands[] = {
     { "profiling_reset",  "profiling_reset",cmd_profiling_reset},
     { "uptime",  "uptime",cmd_uptime},
     { "get_voltage", "voltage on GP26, ADC input 0", cmd_get_voltage },
+    { "get_temp", "chip temperature, degrees Celsius", cmd_get_temp },
     
 };
 

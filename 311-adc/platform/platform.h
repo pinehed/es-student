@@ -22,3 +22,4 @@ typedef enum {
 bool platform_button_read(platform_button_t buttonN);
 
 float platform_voltage_read(void);
+float platform_temp_read(void);
