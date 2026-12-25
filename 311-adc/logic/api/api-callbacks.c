@@ -216,7 +216,7 @@ static void cmd_get_voltage(const command_t *command)
 // температура у platform, ответ temp: <температура> C
 static void cmd_get_temp(const command_t *command)
 {
-    printf("temp:: %.1f C\n",platform_temp_read());
+    printf("temp: %.1f C\n",platform_temp_read());
 }
 
 
